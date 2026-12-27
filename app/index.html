@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f0a23" />
+    <title>BeatSoul · 高清跟拍</title>
+    <link rel="icon" href="./mark.svg" />
+  </head>
+  <body class="music">
+    <div id="backdrop"></div>
+    <canvas id="air" aria-hidden="true"></canvas>
+    <header>
+      <div class="brand"><img src="./mark.svg" alt="" />BeatSoul<span>高清原画</span></div>
+      <nav id="characters" class="glass" aria-label="切换角色" hidden></nav>
+      <nav class="glass" aria-label="播放模式">
+        <button id="rehearse" aria-pressed="false">
+          <svg
+            width="19"
+            height="19"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+          >
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="M6 4v16M18 4v16M2 9h4M2 15h4M18 9h4M18 15h4" />
+            <path d="M10 9l4 3-4 3z" stroke-width="1.1" fill="currentColor" /></svg
+          >逐帧排练
+        </button>
+        <button id="music" aria-pressed="true"><span data-icon="music"></span>音乐跟拍</button>
+      </nav>
+      <button id="expand" class="glass" aria-label="全屏" data-icon="expand"></button>
+    </header>
+    <main>
+      <div class="stage">
+        <canvas id="performer" width="1448" height="1086" role="img" aria-label="角色与双唱盘"></canvas>
+        <p id="loading" role="status">正在载入原画…</p>
+      </div>
+      <section class="caption" aria-label="当前动作">
+        <div class="credit">
+          <span id="character-name"></span><i>✦</i><span id="character-title"></span>
+        </div>
+        <h1 id="action"></h1>
+        <div class="meter">
+          <span id="beats" aria-hidden="true"></span><span id="tempo">待播放</span>
+        </div>
+      </section>
+      <aside aria-label="动作选择">
+        <button data-select="auto" aria-pressed="true">
+          <span class="cycle" data-icon="repeat"></span>
+          <span id="auto-label">自动编排</span>
+        </button>
+      </aside>
+    </main>
+    <footer class="glass">
+      <section class="transport" aria-label="播放控制">
+        <div class="buttons">
+          <button id="prev" title="上一首" aria-label="上一首" data-icon="prev"></button>
+          <button id="play" aria-label="播放" data-icon="play" disabled></button>
+          <button id="next" title="下一首" aria-label="下一首" data-icon="next"></button>
+        </div>
+        <span id="count" class="review"></span>
+      </section>
+      <section id="strip" class="review" aria-label="逐帧选择"></section>
+      <section id="speed" class="review" aria-label="排练速度">
+        <span>排练速度 <small>BPM</small></span>
+        <div>
+          <button data-speed="90" aria-pressed="false">90</button>
+          <button data-speed="120" aria-pressed="true">120</button>
+          <button data-speed="150" aria-pressed="false">150</button>
+        </div>
+      </section>
+      <section class="song listening">
+        <div><b id="title">Tidal Bloom</b><span id="duration"></span></div>
+        <input type="range" id="seek" min="0" max="1" step="0.001" value="0" aria-label="歌曲进度" />
+      </section>
+      <div class="listening options">
+        <button id="mute" aria-label="静音" data-icon="volume"></button>
+        <input type="range" min="0" max="100" step="1" value="65" id="volume" aria-label="音量" />
+        <button id="add"><span data-icon="add"></span>导入音乐</button>
+      </div>
+    </footer>
+    <div id="notice" role="status" hidden></div>
+    <audio preload="metadata"></audio>
+    <input id="file" type="file" hidden accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg" multiple />
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

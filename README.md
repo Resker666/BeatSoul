@@ -1,6 +1,6 @@
 # BeatSoul
 
-[打开 BeatSoul 离线版](release/BeatSoul.html)
+
 
 用桌面浏览器打开这一个文件即可。等原画载入后按空格播放，也可以把自己的音乐拖入窗口。文件约 393 MiB，已包含 ChatGPT 白龙、Gemini 星猫、月夜舞台和两首试听曲。
 

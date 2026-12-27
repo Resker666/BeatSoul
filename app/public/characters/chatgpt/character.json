@@ -1,0 +1,841 @@
+{
+  "name": "ChatGPT",
+  "title": "白龙",
+  "colors": {
+    "accent": "#e4c3ff",
+    "secondary": "#a480ff",
+    "highlight": "#a4f5ff"
+  },
+  "size": [1448, 1086],
+  "background": "stages/moonlit.webp",
+  "actions": {
+    "idle": {
+      "label": "双手就位",
+      "portrait": ["base", 500, 68, 448]
+    },
+    "listen": {
+      "label": "单手扶耳",
+      "portrait": ["e08", 557, 130, 440]
+    },
+    "monitor": {
+      "label": "双耳监听",
+      "portrait": ["d11", 447, 112, 560]
+    },
+    "dream": {
+      "label": "闭眼沉醉",
+      "portrait": ["c02", 500, 68, 448]
+    },
+    "left": {
+      "label": "左盘搓碟",
+      "portrait": ["l06", 171, 657, 440]
+    },
+    "scratch": {
+      "label": "右盘搓碟",
+      "portrait": ["s04", 822, 649, 457]
+    },
+    "duet": {
+      "label": "双盘齐奏",
+      "portrait": ["b07", 224, 86, 1000]
+    },
+    "mix": {
+      "label": "低头调音",
+      "portrait": ["mix", 501, 80, 446]
+    },
+    "nod": {
+      "label": "点头跟拍",
+      "portrait": ["nod", 435, 93, 446]
+    },
+    "sway": {
+      "label": "摆肩律动",
+      "portrait": ["r05", 597, 65, 455]
+    },
+    "toss": {
+      "label": "仰头甩发",
+      "portrait": ["t07", 416, 20, 620]
+    },
+    "cheer": {
+      "label": "举手应援",
+      "portrait": ["h05", 524, -9, 780]
+    },
+    "peace": {
+      "label": "眨眼比耶",
+      "portrait": ["p09", 525, 127, 504]
+    },
+    "wave": {
+      "label": "挥手互动",
+      "portrait": ["v04", 520, 67, 636]
+    },
+    "wings": {
+      "label": "展翼欢呼",
+      "portrait": ["w08", 154, -170, 1140]
+    },
+    "bow": {
+      "label": "俯身谢幕",
+      "portrait": ["f08", 441, 193, 565]
+    }
+  },
+  "frames": {
+    "base": {
+      "file": "frames/base.png",
+      "left": 45,
+      "right": 1402,
+      "floor": 1073
+    },
+    "lift": {
+      "file": "frames/lift.png",
+      "left": 45,
+      "right": 1402,
+      "floor": 1073
+    },
+    "nod": {
+      "file": "frames/nod.png",
+      "left": 45,
+      "right": 1403,
+      "floor": 1073
+    },
+    "reach": {
+      "file": "frames/reach.png",
+      "left": 45,
+      "right": 1402,
+      "floor": 1072
+    },
+    "mix": {
+      "file": "frames/mix.png",
+      "left": 44,
+      "right": 1403,
+      "floor": 1074
+    },
+    "a01": {
+      "file": "frames/a01.webp",
+      "left": 46,
+      "right": 1402,
+      "floor": 1073
+    },
+    "a02": {
+      "file": "frames/a02.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1074
+    },
+    "a05": {
+      "file": "frames/a05.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1072
+    },
+    "a06": {
+      "file": "frames/a06.webp",
+      "left": 46,
+      "right": 1401,
+      "floor": 1073
+    },
+    "a08": {
+      "file": "frames/a08.webp",
+      "left": 46,
+      "right": 1402,
+      "floor": 1073
+    },
+    "b01": {
+      "file": "frames/b01.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1073
+    },
+    "b04": {
+      "file": "frames/b04.webp",
+      "left": 45,
+      "right": 1404,
+      "floor": 1074
+    },
+    "b05": {
+      "file": "frames/b05.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1072
+    },
+    "b06": {
+      "file": "frames/b06.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1073
+    },
+    "b07": {
+      "file": "frames/b07.webp",
+      "left": 44,
+      "right": 1404,
+      "floor": 1073
+    },
+    "b08": {
+      "file": "frames/b08.webp",
+      "left": 46,
+      "right": 1402,
+      "floor": 1073
+    },
+    "b09": {
+      "file": "frames/b09.webp",
+      "left": 44,
+      "right": 1404,
+      "floor": 1072
+    },
+    "b10": {
+      "file": "frames/b10.webp",
+      "left": 44,
+      "right": 1404,
+      "floor": 1073
+    },
+    "b11": {
+      "file": "frames/b11.webp",
+      "left": 46,
+      "right": 1402,
+      "floor": 1073
+    },
+    "c01": {
+      "file": "frames/c01.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1071
+    },
+    "c02": {
+      "file": "frames/c02.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1073
+    },
+    "c03": {
+      "file": "frames/c03.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1075
+    },
+    "c04": {
+      "file": "frames/c04.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1073
+    },
+    "d01": {
+      "file": "frames/d01.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1074
+    },
+    "d02": {
+      "file": "frames/d02.webp",
+      "left": 46,
+      "right": 1402,
+      "floor": 1074
+    },
+    "d03": {
+      "file": "frames/d03.webp",
+      "left": 46,
+      "right": 1402,
+      "floor": 1072
+    },
+    "d04": {
+      "file": "frames/d04.webp",
+      "left": 46,
+      "right": 1402,
+      "floor": 1074
+    },
+    "d05": {
+      "file": "frames/d05.webp",
+      "left": 46,
+      "right": 1402,
+      "floor": 1075
+    },
+    "d07": {
+      "file": "frames/d07.webp",
+      "left": 44,
+      "right": 1403,
+      "floor": 1074
+    },
+    "d08": {
+      "file": "frames/d08.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1074
+    },
+    "d09": {
+      "file": "frames/d09.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1073
+    },
+    "d11": {
+      "file": "frames/d11.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1073
+    },
+    "d12": {
+      "file": "frames/d12.webp",
+      "left": 46,
+      "right": 1401,
+      "floor": 1074
+    },
+    "d13": {
+      "file": "frames/d13.webp",
+      "left": 46,
+      "right": 1401,
+      "floor": 1075
+    },
+    "d14": {
+      "file": "frames/d14.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1073
+    },
+    "e01": {
+      "file": "frames/e01.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1074
+    },
+    "e02": {
+      "file": "frames/e02.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1073
+    },
+    "e03": {
+      "file": "frames/e03.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1074
+    },
+    "e04": {
+      "file": "frames/e04.webp",
+      "left": 46,
+      "right": 1402,
+      "floor": 1073
+    },
+    "e05": {
+      "file": "frames/e05.webp",
+      "left": 44,
+      "right": 1403,
+      "floor": 1073
+    },
+    "e06": {
+      "file": "frames/e06.webp",
+      "left": 44,
+      "right": 1403,
+      "floor": 1074
+    },
+    "e07": {
+      "file": "frames/e07.webp",
+      "left": 46,
+      "right": 1402,
+      "floor": 1073
+    },
+    "e08": {
+      "file": "frames/e08.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1074
+    },
+    "e09": {
+      "file": "frames/e09.webp",
+      "left": 46,
+      "right": 1402,
+      "floor": 1075
+    },
+    "e10": {
+      "file": "frames/e10.webp",
+      "left": 44,
+      "right": 1403,
+      "floor": 1073
+    },
+    "e11": {
+      "file": "frames/e11.webp",
+      "left": 44,
+      "right": 1404,
+      "floor": 1074
+    },
+    "e12": {
+      "file": "frames/e12.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1074
+    },
+    "e13": {
+      "file": "frames/e13.webp",
+      "left": 44,
+      "right": 1403,
+      "floor": 1074
+    },
+    "f02": {
+      "file": "frames/f02.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1075
+    },
+    "f03": {
+      "file": "frames/f03.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1073
+    },
+    "f04": {
+      "file": "frames/f04.webp",
+      "left": 44,
+      "right": 1403,
+      "floor": 1074
+    },
+    "f05": {
+      "file": "frames/f05.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1073
+    },
+    "f07": {
+      "file": "frames/f07.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1074
+    },
+    "f08": {
+      "file": "frames/f08.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1074
+    },
+    "f09": {
+      "file": "frames/f09.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1075
+    },
+    "h00": {
+      "file": "frames/h00.webp",
+      "left": 46,
+      "right": 1402,
+      "floor": 1073
+    },
+    "h01": {
+      "file": "frames/h01.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1075
+    },
+    "h02": {
+      "file": "frames/h02.webp",
+      "left": 46,
+      "right": 1402,
+      "floor": 1074
+    },
+    "h03": {
+      "file": "frames/h03.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1074
+    },
+    "h04": {
+      "file": "frames/h04.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1075
+    },
+    "h05": {
+      "file": "frames/h05.webp",
+      "left": 46,
+      "right": 1402,
+      "floor": 1074
+    },
+    "h06": {
+      "file": "frames/h06.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1073
+    },
+    "h07": {
+      "file": "frames/h07.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1074
+    },
+    "l01": {
+      "file": "frames/l01.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1073
+    },
+    "l02": {
+      "file": "frames/l02.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1073
+    },
+    "l03": {
+      "file": "frames/l03.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1074
+    },
+    "l04": {
+      "file": "frames/l04.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1073
+    },
+    "l06": {
+      "file": "frames/l06.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1074
+    },
+    "l07": {
+      "file": "frames/l07.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1073
+    },
+    "m01": {
+      "file": "frames/m01.webp",
+      "left": 46,
+      "right": 1401,
+      "floor": 1074
+    },
+    "m02": {
+      "file": "frames/m02.webp",
+      "left": 46,
+      "right": 1401,
+      "floor": 1072
+    },
+    "m03": {
+      "file": "frames/m03.webp",
+      "left": 44,
+      "right": 1403,
+      "floor": 1073
+    },
+    "m04": {
+      "file": "frames/m04.webp",
+      "left": 44,
+      "right": 1404,
+      "floor": 1074
+    },
+    "m05": {
+      "file": "frames/m05.webp",
+      "left": 43,
+      "right": 1404,
+      "floor": 1076
+    },
+    "m06": {
+      "file": "frames/m06.webp",
+      "left": 44,
+      "right": 1403,
+      "floor": 1072
+    },
+    "m07": {
+      "file": "frames/m07.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1072
+    },
+    "m08": {
+      "file": "frames/m08.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1075
+    },
+    "m09": {
+      "file": "frames/m09.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1072
+    },
+    "m10": {
+      "file": "frames/m10.webp",
+      "left": 43,
+      "right": 1403,
+      "floor": 1073
+    },
+    "n01": {
+      "file": "frames/n01.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1074
+    },
+    "n02": {
+      "file": "frames/n02.webp",
+      "left": 46,
+      "right": 1402,
+      "floor": 1072
+    },
+    "n03": {
+      "file": "frames/n03.webp",
+      "left": 46,
+      "right": 1402,
+      "floor": 1073
+    },
+    "n05": {
+      "file": "frames/n05.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1075
+    },
+    "n06": {
+      "file": "frames/n06.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1073
+    },
+    "p02": {
+      "file": "frames/p02.webp",
+      "left": 46,
+      "right": 1403,
+      "floor": 1074
+    },
+    "p04": {
+      "file": "frames/p04.webp",
+      "left": 46,
+      "right": 1402,
+      "floor": 1073
+    },
+    "p05": {
+      "file": "frames/p05.webp",
+      "left": 46,
+      "right": 1402,
+      "floor": 1073
+    },
+    "p07": {
+      "file": "frames/p07.webp",
+      "left": 46,
+      "right": 1402,
+      "floor": 1075
+    },
+    "p08": {
+      "file": "frames/p08.webp",
+      "left": 46,
+      "right": 1402,
+      "floor": 1074
+    },
+    "p09": {
+      "file": "frames/p09.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1074
+    },
+    "r01": {
+      "file": "frames/r01.webp",
+      "left": 46,
+      "right": 1402,
+      "floor": 1074
+    },
+    "r04": {
+      "file": "frames/r04.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1073
+    },
+    "r05": {
+      "file": "frames/r05.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1073
+    },
+    "r06": {
+      "file": "frames/r06.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1074
+    },
+    "r07": {
+      "file": "frames/r07.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1074
+    },
+    "r08": {
+      "file": "frames/r08.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1074
+    },
+    "s01": {
+      "file": "frames/s01.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1073
+    },
+    "s02": {
+      "file": "frames/s02.webp",
+      "left": 45,
+      "right": 1404,
+      "floor": 1074
+    },
+    "s04": {
+      "file": "frames/s04.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1074
+    },
+    "s11": {
+      "file": "frames/s11.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1074
+    },
+    "s12": {
+      "file": "frames/s12.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1073
+    },
+    "s13": {
+      "file": "frames/s13.webp",
+      "left": 45,
+      "right": 1402,
+      "floor": 1073
+    },
+    "s15": {
+      "file": "frames/s15.webp",
+      "left": 44,
+      "right": 1403,
+      "floor": 1075
+    },
+    "t01": {
+      "file": "frames/t01.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1074
+    },
+    "t02": {
+      "file": "frames/t02.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1074
+    },
+    "t03": {
+      "file": "frames/t03.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1074
+    },
+    "t04": {
+      "file": "frames/t04.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1074
+    },
+    "t05": {
+      "file": "frames/t05.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1075
+    },
+    "t07": {
+      "file": "frames/t07.webp",
+      "left": 46,
+      "right": 1402,
+      "floor": 1074
+    },
+    "t08": {
+      "file": "frames/t08.webp",
+      "left": 44,
+      "right": 1403,
+      "floor": 1075
+    },
+    "t09": {
+      "file": "frames/t09.webp",
+      "left": 46,
+      "right": 1401,
+      "floor": 1074
+    },
+    "v01": {
+      "file": "frames/v01.webp",
+      "left": 46,
+      "right": 1401,
+      "floor": 1074
+    },
+    "v02": {
+      "file": "frames/v02.webp",
+      "left": 45,
+      "right": 1401,
+      "floor": 1072
+    },
+    "v03": {
+      "file": "frames/v03.webp",
+      "left": 45,
+      "right": 1403,
+      "floor": 1072
+    },
+    "v04": {
+      "file": "frames/v04.webp",
+      "left": 46,
+      "right": 1403,
+      "floor": 1074
+    },
+    "v05": {
+      "file": "frames/v05.webp",
+      "left": 46,
+      "right": 1401,
+      "floor": 1074
+    },
+    "v06": {
+      "file": "frames/v06.webp",
+      "left": 46,
+      "right": 1403,
+      "floor": 1074
+    },
+    "v07": {
+      "file": "frames/v07.webp",
+      "left": 46,
+      "right": 1402,
+      "floor": 1075
+    },
+    "v08": {
+      "file": "frames/v08.webp",
+      "left": 46,
+      "right": 1401,
+      "floor": 1074
+    },
+    "w02": {
+      "file": "frames/w02.webp",
+      "left": 46,
+      "right": 1402,
+      "floor": 1074
+    },
+    "w03": {
+      "file": "frames/w03.webp",
+      "left": 46,
+      "right": 1402,
+      "floor": 1075
+    },
+    "w04": {
+      "file": "frames/w04.webp",
+      "left": 46,
+      "right": 1401,
+      "floor": 1074
+    },
+    "w05": {
+      "file": "frames/w05.webp",
+      "left": 44,
+      "right": 1403,
+      "floor": 1073
+    },
+    "w06": {
+      "file": "frames/w06.webp",
+      "left": 43,
+      "right": 1405,
+      "floor": 1075
+    },
+    "w07": {
+      "file": "frames/w07.webp",
+      "left": 44,
+      "right": 1404,
+      "floor": 1074
+    },
+    "w08": {
+      "file": "frames/w08.webp",
+      "left": 46,
+      "right": 1402,
+      "floor": 1072
+    },
+    "w09": {
+      "file": "frames/w09.webp",
+      "left": 46,
+      "right": 1401,
+      "floor": 1074
+    }
+  }
+}
