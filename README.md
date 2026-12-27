@@ -1,5 +1,10 @@
 # BeatSoul
 
+## 快速体验
+
+[下载 BeatSoul 最新离线版](https://github.com/Resker666/BeatSoul/releases/latest/download/BeatSoul.html)
+
+下载完成后，双击 HTML 文件即可使用。
 
 
 用桌面浏览器打开这一个文件即可。等原画载入后按空格播放，也可以把自己的音乐拖入窗口。文件约 393 MiB，已包含 ChatGPT 白龙、Gemini 星猫、月夜舞台和两首试听曲。
