@@ -76,31 +76,31 @@
   },
   "frames": {
     "base": {
-      "file": "frames/base.png",
+      "file": "frames/base.webp",
       "left": 45,
       "right": 1402,
       "floor": 1073
     },
     "lift": {
-      "file": "frames/lift.png",
+      "file": "frames/lift.webp",
       "left": 45,
       "right": 1402,
       "floor": 1073
     },
     "nod": {
-      "file": "frames/nod.png",
+      "file": "frames/nod.webp",
       "left": 45,
       "right": 1403,
       "floor": 1073
     },
     "reach": {
-      "file": "frames/reach.png",
+      "file": "frames/reach.webp",
       "left": 45,
       "right": 1402,
       "floor": 1072
     },
     "mix": {
-      "file": "frames/mix.png",
+      "file": "frames/mix.webp",
       "left": 44,
       "right": 1403,
       "floor": 1074

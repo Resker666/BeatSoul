@@ -1,8 +1,5 @@
-import { execFile } from 'node:child_process'
 import { copyFile, mkdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises'
-import { availableParallelism } from 'node:os'
 import { dirname, resolve } from 'node:path'
-import { promisify } from 'node:util'
 import { build } from 'vite'
 import { packs } from './packs.mjs'
 
@@ -15,27 +12,12 @@ const publicDir = resolve(appDir, 'public')
 const distDir = resolve(appDir, 'dist')
 const releaseDir = resolve(appDir, '..', 'release')
 
-// Only the release manifests point at Q85 files. Dev and tests keep the lossless originals.
-const characters = structuredClone(packs)
-const shared = ['music/tidal.mp3', 'music/orbit.mp3', ...new Set(packs.map((pack) => pack.background))]
-const files = new Set(shared)
-const drawings = []
-for (const { id, frames } of characters) {
-  for (const frame of Object.values(frames)) {
-    const source = resolve(publicDir, 'characters', id, frame.file)
-    frame.file = frame.file.replace(/\.png$/, '.webp')
-    const file = 'characters/' + id + '/' + frame.file
-    if (files.has(file)) throw new Error('Duplicate WebP output: ' + file)
-    files.add(file)
-    drawings.push({ source, file })
-  }
+const files = new Set(['music/tidal.mp3', 'music/orbit.mp3', ...packs.map((pack) => pack.background)])
+for (const { id, frames } of packs) {
+  for (const { file } of Object.values(frames)) files.add(`characters/${id}/${file}`)
 }
 
-const { output } = await build({
-  root: appDir,
-  define: { __CHARACTERS__: JSON.stringify(characters) },
-  build: { copyPublicDir: false },
-})
+const { output } = await build({ root: appDir, build: { copyPublicDir: false } })
 const page = output.find((item) => item.fileName === 'index.html')
 const scripts = output.filter((item) => item.type === 'chunk')
 const styles = output.filter((item) => item.fileName.endsWith('.css'))
@@ -55,40 +37,12 @@ if (
   throw new Error('Missing script, stylesheet or icon in the built page')
 }
 
-// Copy only registered media. Encode from public every time, never from a previous release.
-for (const file of ['mark.svg', ...shared]) {
+// Copy registered media verbatim. The WebP frames are already encoded.
+for (const file of ['mark.svg', ...files]) {
   const dest = resolve(distDir, file)
   await mkdir(dirname(dest), { recursive: true })
   await copyFile(resolve(publicDir, file), dest)
 }
-
-const run = promisify(execFile)
-const total = drawings.length
-let done = 0
-async function encode() {
-  while (drawings.length) {
-    const { source, file } = drawings.shift()
-    const dest = resolve(distDir, file)
-    await mkdir(dirname(dest), { recursive: true })
-    try {
-      // libwebp defaults to lossless alpha. Keep BGRA input and the original pixel dimensions.
-      await run(
-        'ffmpeg',
-        [
-          '-nostdin', '-v', 'error', '-n', '-i', source, '-frames:v', '1',
-          '-c:v', 'libwebp', '-lossless', '0', '-compression_level', '6',
-          '-quality', '85', '-pix_fmt', 'bgra', dest,
-        ],
-        { windowsHide: true },
-      )
-    } catch (cause) {
-      drawings.length = 0
-      throw new Error('Cannot encode ' + source + '. FFmpeg with libwebp is required.', { cause })
-    }
-    if (++done % 25 === 0 || done === total) console.log('WebP Q85', done + '/' + total)
-  }
-}
-await Promise.all(Array.from({ length: Math.min(8, availableParallelism()) }, encode))
 
 const mark = await readFile(resolve(distDir, 'mark.svg'), 'base64')
 const pageHtml = html
@@ -114,7 +68,8 @@ async function* standalone() {
 
 // Keep the last working player in place if packing fails.
 const target = resolve(releaseDir, 'BeatSoul.html')
-const temporary = target + '.' + process.pid + '.tmp'
+const temporary = resolve(appDir, '.local', `BeatSoul.${process.pid}.tmp`)
+await mkdir(dirname(temporary), { recursive: true })
 await mkdir(releaseDir, { recursive: true })
 try {
   await writeFile(temporary, standalone())
