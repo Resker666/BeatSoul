@@ -1,6 +1,6 @@
 # BeatSoul
 
-用桌面浏览器打开 `release/BeatSoul.html`，等原画载入后按空格播放，也可以把自己的音乐拖入窗口。离线版约 569 MiB，包含 ChatGPT 白龙、DeepSeek 鲸歌、Gemini 星猫、月夜和深海两座舞台，以及两首试听曲。
+用桌面浏览器打开 `release/BeatSoul.html`，等原画载入后按空格播放，也可以把自己的音乐拖入窗口。Q85 离线版约 128 MiB，包含 ChatGPT 白龙、DeepSeek 鲸歌、Gemini 星猫、月夜和深海两座舞台，以及两首试听曲。
 
 ## 播放
 
@@ -22,7 +22,9 @@
 | `npm --prefix app run build` | 检查类型，编译网页并生成唯一离线文件 `release/BeatSoul.html` |
 | `npm --prefix app run preview` | 通过本机服务预览刚构建的网页 |
 
-[app/index.html](app/index.html) 是唯一开发入口。构建先生成 `app/dist/` 供本机预览，再将同一份网页、脚本、样式和媒体打进 `release/BeatSoul.html`。在 `app/` 目录中可直接运行 `npm run dev`、`npm test` 和 `npm run build`。`npm run portable` 与 `npm run build` 生成相同文件。
+[app/index.html](app/index.html) 是唯一开发入口。在 `app/` 目录中可直接运行 `npm run dev`、`npm test` 和 `npm run build`。`npm run portable` 与 `npm run build` 生成相同文件。
+
+开发、网页预览和离线版共用 [381 张 WebP Q85 原画](app/public/characters/)（90.20 MiB），保留原始尺寸和无损透明通道。构建按清单原样复制，打包时不再转码。无损原画保存在 Git 标签 `v0.4.0`。修改原画时请从无损素材制作，避免对现有 Q85 文件再次有损编码。
 
 [app/package.json](app/package.json) 统一管理命令、依赖和 Prettier 格式设置。本机缓存、历史版本和参考资料放在 `app/.local/`，不参与构建。
 

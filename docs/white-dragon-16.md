@@ -41,8 +41,8 @@
 - 编号与拍数在 `app/src/frames/score.ts`，名称在[白龙角色清单](../app/public/characters/chatgpt/character.json)。`app/src/frames/hd.ts` 中的每一项记录这张原画从第几拍开始显示，拍数从 0 起算。预览缩略图和舞台使用相同的帧表。
 - 轻段可选闭眼沉醉和监听等动作。强段可选甩发和展翼。两次观众互动之间至少隔三个其他动作，搓碟类、监听类也分别避免同类相邻。手动点选会等当前动作结束再切换。
 - 自动编排只在曲尾安排一次谢幕。已知总时长至少 8 秒、剩余时间足够且有音乐活动或此前捕获过节拍时，选用最后合适的动作边界。开始后按音频时间完成，淡出、失拍不会打断。直接跳到最后 1.1 秒内会跳过谢幕。固定动作和逐帧排练不触发自动谢幕。
-- `app/src/frames/hd-art.ts` 每次并行解码最多 4 张图。[白龙原画目录](../app/public/characters/chatgpt/frames/) 存放最初的 5 张 PNG 和 122 张无损 WebP。文件路径和调音台定位统一记录在同一角色的 `character.json`。新增 WebP 逐张核对了透明度及所有可见像素。
-- 运行 `npm.cmd --prefix app run build` 生成 `release/BeatSoul.html`，内含原画、舞台及项目已有的两首试听曲。文件约 205 MiB，首次打开需等原画解码。低内存设备可能出现载入较慢或跳帧。
+- `app/src/frames/hd-art.ts` 每次并行解码最多 4 张图。[白龙原画目录](../app/public/characters/chatgpt/frames/) 存放 127 张 WebP Q85 原画，尺寸和透明通道与 `v0.4.0` 无损基线一致。文件路径和调音台定位统一记录在同一角色的 `character.json`。
+- 运行 `npm.cmd --prefix app run build` 生成 `release/BeatSoul.html`，内含三位角色的原画、两座舞台及两首试听曲。文件约 128 MiB，首次打开需等原画解码。低内存设备可能出现载入较慢或跳帧。
 
 ## 验证
 
@@ -65,7 +65,7 @@
 <details>
 <summary>新增原画的参考图与完整生成提示词</summary>
 
-下列记录均使用内置图像工具，输出透明背景。每条完整提示词按「公共段落、一个空格、该帧指令」拼接，保留实际使用的英文指令。参考图依次列出。base 对应 app/public/characters/chatgpt/frames/base.png，其他采用帧编号。f06 是盘扣位置错误的草稿，仅用于重绘 f09，不进入播放器。
+下列记录均使用内置图像工具，输出透明背景。每条完整提示词按「公共段落、一个空格、该帧指令」拼接，保留实际使用的英文指令。参考图依次列出。base 对应 [base.webp](../app/public/characters/chatgpt/frames/base.webp)，其他采用帧编号。f06 是盘扣位置错误的草稿，仅用于重绘 f09，不进入播放器。
 
 ### 公共段落
 

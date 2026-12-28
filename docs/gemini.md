@@ -23,7 +23,9 @@
 | 猫爪欢呼 | 4 | 27 | 24 秒 | 双手先在肩侧蜷起，手腕随袖口一起上升，第 14 帧双手举到猫耳两侧，闭眼欢笑。 |
 | 俯身谢幕 | 4 | 19 | 26 秒 | 双手始终贴盘，第 8 帧刘海遮住眼睛，第 10 帧鞠躬至最低点，起身后睁眼回位。 |
 
-每组都从同一张 [base](../app/public/characters/gemini/frames/base.png) 出发并回到它。四批分别收录 35、34、35、23 张，共 127 张独立原画，按[共用帧表](../app/src/frames/hd.ts)排成 56 拍、334 个播放位置。每张都是 1448 × 1086 的透明整帧，手臂、衣袖、人物和唱台画在一起。每张图按唱台两端与底边对齐。
+每组都从同一张 [base](../app/public/characters/gemini/frames/base.webp) 出发并回到它。四批分别收录 35、34、35、23 张，共 127 张独立原画，按[共用帧表](../app/src/frames/hd.ts)排成 56 拍、334 个播放位置。每张都是 1448 × 1086 的透明整帧，手臂、衣袖、人物和唱台画在一起。每张图按唱台两端与底边对齐。
+
+以下制作记录中的无损原画保存在 Git 标签 `v0.4.0`。文中的原画链接指向当前开发与发布共用的 WebP Q85 文件，尺寸和透明通道保持不变。
 
 ## 播放验证
 
@@ -261,7 +263,7 @@ Make exactly ONE finished Japanese anime animation cel for a DJ music player. Hi
 
 #### [r06](../app/public/characters/gemini/frames/r06.webp)
 
-参考 [base](../app/public/characters/gemini/frames/base.png)
+参考 [base](../app/public/characters/gemini/frames/base.webp)
 
 ```text
 Extremely small anticipation for a left shoulder sway. Move ONLY the shoulders and eyes very subtly. Her shoulder at viewer LEFT dips just 12 pixels and the opposite shoulder rises by just 12 pixels. Head stays near upright, gaze just a touch to screen left, both eyes open, same smile. Hair, lower torso, both arms below the elbows, wrists, fingers and deck stay exactly as in the original.
@@ -301,7 +303,7 @@ Just a slight easing toward neutral, keep 85 percent of the left lean seen in im
 
 #### [r04](../app/public/characters/gemini/frames/r04.webp)
 
-参考 [base](../app/public/characters/gemini/frames/base.png)
+参考 [base](../app/public/characters/gemini/frames/base.webp)
 
 ```text
 First downbeat of a side-to-side shoulder groove. A clear, playful lean to the viewer's LEFT from the waist up. Keep waist central but strongly shift her head center about 120px to screen LEFT to x=620 and lower it 42 pixels. Tip her head 15 degrees towards the viewer's LEFT, lowering that shoulder while lifting the opposite shoulder. Neck relaxed and continuous, lavender chest ribbon follows torso to x=680. Hair sweeps to the viewer's RIGHT with a few lifted curls on the right. She looks at us with both eyes open and a broad, bright smile. BOTH hands stay planted precisely on their existing records without sliding. Animate shoulders, sleeves and hair above them naturally.
@@ -309,7 +311,7 @@ First downbeat of a side-to-side shoulder groove. A clear, playful lean to the v
 
 #### [a06](../app/public/characters/gemini/frames/a06.webp)
 
-参考 [base](../app/public/characters/gemini/frames/base.png)
+参考 [base](../app/public/characters/gemini/frames/base.webp)
 
 ```text
 Tiny first beat of a groove toward the viewer's RIGHT. Only a small motion, dip her shoulder on viewer RIGHT by 13 pixels and raise the shoulder on viewer LEFT by 13 pixels. A very slight shift of her head to the right 12px. Both eyes remain open, same friendly open mouth with fang. Preserve original left pink and right gold eyes and head accessories. Hair stays almost still. Both arms below elbows, wrists, fingers and vinyl are locked exactly in place as in the original.
@@ -341,7 +343,7 @@ An in-between frame from image 1 to image 2. Keep her hands and wrists and waist
 
 #### [a05](../app/public/characters/gemini/frames/a05.webp)
 
-参考 [base](../app/public/characters/gemini/frames/base.png)
+参考 [base](../app/public/characters/gemini/frames/base.webp)
 
 ```text
 The opposite downbeat of a side-to-side shoulder dance. A strong jaunty lean to the viewer's RIGHT from waist up. Her head center shifts right by 118 px to x=862 and dips down 42px. Head tilts to the viewer RIGHT by 14 degrees, lowering right shoulder and lifting left shoulder. Hair swings to viewer LEFT with loose fluttering lavender tips. Bow on her dress follows body to x=803. Both eyes look at us wide open, playful small closed-mouth cat smile. Neck stays short and connected. BOTH hands stay planted precisely on their existing records without sliding, shoulders and sleeves moving above them. NO mirroring of eyes or accessories!
@@ -557,7 +559,7 @@ Make exactly ONE finished Japanese anime animation cel for a DJ music player. Hi
 
 #### [d01](../app/public/characters/gemini/frames/d01.webp)
 
-参考 [base](../app/public/characters/gemini/frames/base.png)、[d02](../app/public/characters/gemini/frames/d02.webp)
+参考 [base](../app/public/characters/gemini/frames/base.webp)、[d02](../app/public/characters/gemini/frames/d02.webp)
 
 ```text
 First gentle lift. Draw a pose halfway from image 1 to the lifted hands in image 2. Raise both hands and their bell sleeves exactly 42 pixels UP from image 1. Fingers relaxed, still pointing out and down as they just unweight from the records at y=865, hovering just a hair above the top rear arc of each record. Hands nearly touch the back of the vinyls. Keep the joyful eyes and open smile, hair, body and deck of image 1 exactly.
@@ -565,7 +567,7 @@ First gentle lift. Draw a pose halfway from image 1 to the lifted hands in image
 
 #### [d02](../app/public/characters/gemini/frames/d02.webp)
 
-参考 [base](../app/public/characters/gemini/frames/base.png)
+参考 [base](../app/public/characters/gemini/frames/base.webp)
 
 ```text
 At the start of a lift to the headphones, both hands have just floated up about 120 pixels above their old positions, now level with the belt on either side of the waist, centered above each vinyl disc. Wrists are elevated, fingers pointing outward and a little down, gently unfurling. No fingertip reaches the disc, gap of about 65 pixels above both records. Upper arms, face, open smiling mouth and posture unchanged from image 1. Preserve white frilled cuffs at her wrists with the same long lavender-edged sleeves. No other change, facial expression exactly like image 1.
@@ -589,7 +591,7 @@ Draw BOTH hands 110px lower than this, lifting from waist towards shoulder level
 
 #### [d12](../app/public/characters/gemini/frames/d12.webp)
 
-参考 [base](../app/public/characters/gemini/frames/base.png)、[d09](../app/public/characters/gemini/frames/d09.webp)
+参考 [base](../app/public/characters/gemini/frames/base.webp)、[d09](../app/public/characters/gemini/frames/d09.webp)
 
 ```text
 Draw the midpoint of a synchronized headphone lift from image 1 toward image 2. Change BOTH arms. Both hands are lifted off the vinyl, wrists now just OUTSIDE the upper arms, at the height of the white sleeve bands, hands forming loose natural cups just to the sides of both bare shoulders. Fingertips curving up around shoulder height and directed inward, hands quite FAR from her face, level with her lavender chest bow. Put their centers near x405 and x1075 at y553, elbows still low and wide. Long flared bell sleeves hang down from the ruffled wrists. Open smiling mouth and both eyes open, original centered head perfectly still. Leave both records exposed. No hand touches a headphone yet.
@@ -629,7 +631,7 @@ Only move both hands very slightly lower than image 1. She has just made contact
 
 #### [d09](../app/public/characters/gemini/frames/d09.webp)
 
-参考 [base](../app/public/characters/gemini/frames/base.png)
+参考 [base](../app/public/characters/gemini/frames/base.webp)
 
 ```text
 Only change her arms for a double headphone cue. Lift BOTH hands from the records so each hand cups the outside of its own headphone earpiece directly beside her face. Gently separated fingertips curve lightly over the two outer shells at eye level, thumbs beneath the cups, wrists below cheeks, naturally bent elbows outward. Keep both forearms properly joined to upper arms. White frills around each wrist, large purple and white bell sleeves draping down near the elbows, in front of the hair. Both vinyl records now fully clear. Centered upright head exactly as original, looking right at us, both eyes open, small confident closed-lip smile. No exposed human ears, no extra hands. Preserve the star and hair bow exactly as drawn.
@@ -655,7 +657,7 @@ This is the key pose of an absorbed double-ear headphone cue. She is already cup
 
 #### [l01](../app/public/characters/gemini/frames/l01.webp)
 
-参考 [base](../app/public/characters/gemini/frames/base.png)、[l02](../app/public/characters/gemini/frames/l02.webp)
+参考 [base](../app/public/characters/gemini/frames/base.webp)、[l02](../app/public/characters/gemini/frames/l02.webp)
 
 ```text
 50 percent in-between from original image 1 to image 2. The hand on SCREEN LEFT slides a tiny way INWARD, moving right only 45px, with her fingertips placed just above the upper edge of the lilac center label of the left vinyl, angled diagonally down and left on black grooves, halfway from image 1 to image 2, wrist follows. Shoulders still close to image 1, pink and gold eyes glance slightly down and left, exactly half as much head movement as the second drawing. Keep her bright smile, hair and entire screen-right hand and record unchanged.
@@ -663,7 +665,7 @@ This is the key pose of an absorbed double-ear headphone cue. She is already cup
 
 #### [l02](../app/public/characters/gemini/frames/l02.webp)
 
-参考 [base](../app/public/characters/gemini/frames/base.png)
+参考 [base](../app/public/characters/gemini/frames/base.webp)
 
 ```text
 A short preparatory backspin using only the hand on viewer's LEFT. Slide this hand INWARD across the top of the left black vinyl so fingers placed on the upper RIGHT quadrant of the left black record, roughly x410 y905, pointing nearly straight down with an easy bend. Left disc's lilac label, spindle and entire gold rim visible. Left forearm tilts slightly inward. Keep the right sleeve, arm and hand fully fixed and the whole deck pixel-identical. Her gaze follows the left fingers with a small head inclination, only 3 degrees to screen left, still looking cheerful with open smiling mouth.
@@ -671,7 +673,7 @@ A short preparatory backspin using only the hand on viewer's LEFT. Slide this ha
 
 #### [l03](../app/public/characters/gemini/frames/l03.webp)
 
-参考 [base](../app/public/characters/gemini/frames/base.png)、l06 初稿
+参考 [base](../app/public/characters/gemini/frames/base.webp)、l06 初稿
 
 ```text
 This frame is just 25 percent from image 1 to image 2. She has barely started gliding her screen-LEFT hand outward along the black record. Move the fingertips only slightly left of where they are in image 1, on the dark upper-left quadrant above the label, around x228 y893. Fingers keep light contact with the vinyl. Sleeves and wrist properly joined. Her head is just starting to lean to screen-left, with the slightest glance left, her smiling mouth still open. Nearly no change to hair, leave the other palm firmly fixed on the screen-right record in its EXACT original position.
@@ -695,7 +697,7 @@ Image 1 moves towards the screen-left record scratch pose in image 2. Draw just 
 
 #### l06 初稿
 
-参考 [base](../app/public/characters/gemini/frames/base.png)
+参考 [base](../app/public/characters/gemini/frames/base.webp)
 
 ```text
 Peak of a scratch on the viewer's LEFT record. Extend only her screen-left arm and wrist farther toward the outer left edge of the vinyl, fingertips touching black grooves near 9 o'clock (x150 y923), fingers gracefully spread pointing nearly horizontally to the left, back of hand visible, palm flat in perspective. Leave label and spindle visible. Move that sleeve and elbow out LEFT too. Tilt her head about 11 degrees to screen left, turn her gaze down left toward that record. Smile with small playful fang. Keep BOTH EYES open, screen-left pink, screen-right gold. A little shoulder lean left, ends of long hair drifting gently to the right. SCREEN-RIGHT HAND on its own record exactly unchanged. Same belt and chest bow. Fixed shot.
@@ -713,7 +715,7 @@ Correct just the hand touching the vinyl and its cuff on screen LEFT. Her finger
 
 #### [s12](../app/public/characters/gemini/frames/s12.webp)
 
-参考 [base](../app/public/characters/gemini/frames/base.png)
+参考 [base](../app/public/characters/gemini/frames/base.webp)
 
 ```text
 Very small change of only eyes and one hand. She only just begins to glance to viewer RIGHT with her pink and gold eyes. Do not move or lower her head. Keep her open mouth and happy expression. Slide her hand on viewer RIGHT to the right by 25 pixels and down by 15 pixels, flattening the fingers on the black vinyl. Everything else precisely the same as now.
@@ -721,7 +723,7 @@ Very small change of only eyes and one hand. She only just begins to glance to v
 
 #### [s11](../app/public/characters/gemini/frames/s11.webp)
 
-参考 [base](../app/public/characters/gemini/frames/base.png)、[s01](../app/public/characters/gemini/frames/s01.webp)
+参考 [base](../app/public/characters/gemini/frames/base.webp)、[s01](../app/public/characters/gemini/frames/s01.webp)
 
 ```text
 Make an early in-between from image 1 to image 2. Her head just barely turns 4 degrees to viewer right and her eyes glance down-right, joyful open smile. The DJ hand at viewer RIGHT is starting to push the right disc, slight pressure through the fingers, moving 12px outward and down, fingertips sliding across grooves. Keep her SCREEN LEFT arm including fingers absolutely unchanged from image 1. Keep vinyl labels and console identical.
@@ -729,7 +731,7 @@ Make an early in-between from image 1 to image 2. Her head just barely turns 4 d
 
 #### s01 初稿
 
-参考 [base](../app/public/characters/gemini/frames/base.png)
+参考 [base](../app/public/characters/gemini/frames/base.webp)
 
 ```text
 Draw the DJ anticipating a record pull on the screen-right side only. Extend the forearm on viewer's RIGHT outward a few inches so just this hand presses the outer RIGHT edge (3 o'clock) of its black vinyl, fingers pointing rightwards with tips resting at x1280 y924. Keep the record label clear. Right elbow follows slightly outward. Leave her hand and sleeve on the viewer's LEFT as in the original. Lower her gaze a little toward the screen-right disc, golden eye and pink eye clearly visible, open friendly smile narrowing a little. Keep hair and shoulders almost still with only a few degrees of tilt toward viewer's right.
@@ -753,7 +755,7 @@ Draw the pose HALFWAY between images 1 and 2. Face turned to the viewer right, s
 
 #### [s13](../app/public/characters/gemini/frames/s13.webp)
 
-参考 [base](../app/public/characters/gemini/frames/base.png)、[s04](../app/public/characters/gemini/frames/s04.webp)
+参考 [base](../app/public/characters/gemini/frames/base.webp)、[s04](../app/public/characters/gemini/frames/s04.webp)
 
 ```text
 Draw a real intermediate position: head is inclined toward the screen-right record half way between image 1 and image 2, both eyes clearly open looking DOWN-RIGHT at that disc, smile very slightly parted. The raised elbow on the RIGHT side follows through. The hand on screen-RIGHT has rotated so the fingertips are aligned DOWNWARD just above the upper edge of the center circle on the RIGHT vinyl, slightly LEFT of the vertical center of that vinyl. Fingertips at x1090 y899 along the black grooves directly above its center label; wrist at x1090 y790. Maintain light contact. The opposite hand and deck remain fixed in place.
@@ -761,7 +763,7 @@ Draw a real intermediate position: head is inclined toward the screen-right reco
 
 #### [s15](../app/public/characters/gemini/frames/s15.webp)
 
-参考 [s04](../app/public/characters/gemini/frames/s04.webp)、[base](../app/public/characters/gemini/frames/base.png)
+参考 [s04](../app/public/characters/gemini/frames/s04.webp)、[base](../app/public/characters/gemini/frames/base.webp)
 
 ```text
 A few frames before the deepest scratch shown in image 1. Slide the hand on viewer's RIGHT only 45 pixels right so the two longest fingers skim the dark vinyl at about x1018 y920. Back of her hand visible. Index and middle fingers lead the motion, clear of the spindle. Now soften the forward lean slightly, head looking a little less down and turned 25% back toward the centered head in image 2. Eyes still looking diagonally down toward screen-right at the disc, small closed-mouth smile. The original screen-left hand stays locked on its vinyl. Copy all console details.
@@ -769,7 +771,7 @@ A few frames before the deepest scratch shown in image 1. Slide the hand on view
 
 #### [s04](../app/public/characters/gemini/frames/s04.webp)
 
-参考 [base](../app/public/characters/gemini/frames/base.png)
+参考 [base](../app/public/characters/gemini/frames/base.webp)
 
 ```text
 A DJ on the beat, only scratching the viewer's RIGHT vinyl. Her hand on screen-right reaches INWARDS to drag the inner-left quadrant of its own record: fingertips near x978 y934 on black vinyl, just LEFT of its center lilac label. This wrist rotates, fingers relaxed, pointing diagonally DOWN AND LEFT. Forearm extending IN from the outward elbow. Leave label and spindle visible. Her opposite hand at SCREEN LEFT stays exactly planted as drawn. Lean slightly toward screen right as she watches the right deck, chin lowered subtly, both different-colored eyes visible looking down to screen RIGHT. Mouth closed in a little mischievous smile. Keep her curl inside frame. No changes to the equipment.
@@ -779,7 +781,7 @@ A DJ on the beat, only scratching the viewer's RIGHT vinyl. Her hand on screen-r
 
 #### [b11](../app/public/characters/gemini/frames/b11.webp)
 
-参考 [base](../app/public/characters/gemini/frames/base.png)、b08 初稿
+参考 [base](../app/public/characters/gemini/frames/base.webp)、b08 初稿
 
 ```text
 First small wind-up cel of a two-handed scratch: both hands move just 18 to 22 pixels away from one another over the top of their respective vinyl discs. Move shoulders out very slightly. Keep fingertips in light contact pointing diagonally outward as in image 1. Lilac labels and spindles undisturbed. Only a tiny little dip of the chin, bright open smile and eyes. Use image 2 for the direction of movement only; stay very CLOSE to image 1, just the beginning. No other changes.
@@ -803,7 +805,7 @@ Draw the next in-between a little before image 1. Her open expressive eyes are l
 
 #### b08 初稿
 
-参考 [base](../app/public/characters/gemini/frames/base.png)
+参考 [base](../app/public/characters/gemini/frames/base.webp)
 
 ```text
 DJ intermediate double scratch. Both arms extend simultaneously outwards. Fan BOTH hands slightly further out on the black vinyl discs so they are pressing the far OUTER edges. Screen-left fingers pointing to 9 o'clock near x164 y915, screen-right fingers to 3 o'clock near x1285 y915. Both wrists and cuffs follow outwards, hands glide in contact with the dark vinyl, lilac labels clear. Shoulders spread a little, hair flares subtly to the sides; head centered dipping just a little, eyes open and glancing slightly down with a wide happy smile. Preserve the entire desk, detail for detail.
@@ -851,7 +853,7 @@ Draw the moment very shortly before image 1 as the elbows lift and her hands sli
 
 #### [b07](../app/public/characters/gemini/frames/b07.webp)
 
-参考 [base](../app/public/characters/gemini/frames/base.png)
+参考 [base](../app/public/characters/gemini/frames/base.webp)
 
 ```text
 A happy double record scratch on the beat. BOTH hands have moved INWARD on the black vinyl, fingertips pressing the INNER lower arcs near x435 y947 and x1012 y947, about a hand's breadth from their respective starting points. Fingers on screen-left hand point down toward screen-right, on the other hand point down toward screen-left, naturally spread apart on the records. Keep the turntables identical; the center labels and spindles are NOT covered. Her elbows lift and bend outward, chin dips about 30 pixels, a centered delighted beat expression with closed upturned happy eyes and a bright open fang smile. Twin swathes of flowing violet hair gently lift out on either side as she bounces. Perfectly centered composition, no head tilt. No additional props.
@@ -859,7 +861,7 @@ A happy double record scratch on the beat. BOTH hands have moved INWARD on the b
 
 #### [b04](../app/public/characters/gemini/frames/b04.webp)
 
-参考 [base](../app/public/characters/gemini/frames/base.png)
+参考 [base](../app/public/characters/gemini/frames/base.webp)
 
 ```text
 Final settle back to this exact neutral pose after the double DJ scratch. BOTH hands already almost back at the exact spots in image 1, fingers briefly softly curved with the two longest fingers on each touching the top quadrant of the black vinyl, wrists relaxing. Shoulders and arms nearly at rest. Eye contact, same bright open mouth. Tiny residual swish of the lower curls of her long hair to the sides, not farther than one finger width. Same fixed silhouette of head, cat ears, headphones and deck.
@@ -875,7 +877,7 @@ Make exactly ONE finished Japanese anime animation cel for a DJ music player. Hi
 
 ### [c01](../app/public/characters/gemini/frames/c01.webp) · 眨眼前后
 
-参考 [base](../app/public/characters/gemini/frames/base.png)、[c02](../app/public/characters/gemini/frames/c02.webp)
+参考 [base](../app/public/characters/gemini/frames/base.webp)、[c02](../app/public/characters/gemini/frames/c02.webp)
 
 ```text
 Create a precise halfway blink, editing ONLY BOTH EYES of image 1. Image 2 is the final happy eyes-shut pose. Show the MID blink with eyelids halfway down and upper lashes gently arched. Both pink and amber irises STILL VISIBLE in narrow half-open eyes. Match the original open little smiling mouth and fang without changes. Keep everything outside the eyes exactly fixed, especially head, arms, costume and deck, no tilt, no head movement.
@@ -883,7 +885,7 @@ Create a precise halfway blink, editing ONLY BOTH EYES of image 1. Image 2 is th
 
 ### [c02](../app/public/characters/gemini/frames/c02.webp) · 眨眼
 
-参考 [base](../app/public/characters/gemini/frames/base.png)
+参考 [base](../app/public/characters/gemini/frames/base.webp)
 
 ```text
 ONLY edit face to the closed-eye moment of a natural blink. Both eyes close as soft happy arcs with delicate eyelashes and two tiny blush strokes. Keep the open cheerful little mouth with fang absolutely identical. Face position, head angle, props, torso, shoulders, arms, hands, hair, deck and silhouette stay absolutely pixel-aligned. No tilt or nod, preserve everything outside both eye shapes.
@@ -891,7 +893,7 @@ ONLY edit face to the closed-eye moment of a natural blink. Both eyes close as s
 
 ### [e01](../app/public/characters/gemini/frames/e01.webp) · 松开右盘
 
-参考 [base](../app/public/characters/gemini/frames/base.png)
+参考 [base](../app/public/characters/gemini/frames/base.webp)
 
 ```text
 Change ONLY the screen-RIGHT hand and wrist. First instant of lifting the hand off her vinyl, all fingertips barely hovering just 20-30 pixels above their old positions. Fingers still point diagonally down-right over the record and start to curl. Lift that wrist only a few centimeters. Leaf-like sleeve starts following the wrist. Leave the face, screen-left hand and whole rest of image unchanged.
@@ -899,7 +901,7 @@ Change ONLY the screen-RIGHT hand and wrist. First instant of lifting the hand o
 
 ### [e02](../app/public/characters/gemini/frames/e02.webp) · 提腕
 
-参考 [base](../app/public/characters/gemini/frames/base.png)
+参考 [base](../app/public/characters/gemini/frames/base.webp)
 
 ```text
 Lift just the hand on screen RIGHT about one hand-width off the vinyl disc, with the back of this hand now level with her belt. The hand still points diagonally right with relaxed fingertips slightly down at y790, centered x1130 y750, wrist just left of it coming from her slightly lifted long loose sleeve. Her elbow begins to bend, same straight-on expression, same left hand exactly as image 1.
@@ -947,7 +949,7 @@ Draw a real in-between exactly midway from image 1 to image 2. Her lifted hand i
 
 ### [e06](../app/public/characters/gemini/frames/e06.webp) · 收近
 
-参考 [base](../app/public/characters/gemini/frames/base.png)、[e08](../app/public/characters/gemini/frames/e08.webp)
+参考 [base](../app/public/characters/gemini/frames/base.webp)、[e08](../app/public/characters/gemini/frames/e08.webp)
 
 ```text
 Draw a precise animation in-between 50 percent of the way from image 1 to image 2. At this moment the screen-RIGHT hand is suspended NEXT TO her upper arm at shoulder/chest height, clearly halfway from the record to the headphone, touching NEITHER. The elbow bends softly outwards and up. Put this hand center at x1080 y593, slightly to the right of her shoulder with wrist below hand at y675. Fingers naturally relaxed and gently curled at different heights, fingertips upward, palm facing inward toward the headphone, thumb visible. Her white and purple bell sleeve hangs down from its wrist with its ruffles above the deck. Keep the opposite hand and record deck as image 1. Slight smile, both eyes open, head only 4° tilted to screen right, small gap between cat ears and top. Copy the art style exactly.
@@ -971,7 +973,7 @@ Hand is making FIRST contact with the earcup. Inbetween from image 1 to image 2 
 
 ### [e08](../app/public/characters/gemini/frames/e08.webp) · 侧头监听
 
-参考 [base](../app/public/characters/gemini/frames/base.png)
+参考 [base](../app/public/characters/gemini/frames/base.webp)
 
 ```text
 Change only the arm on the viewer's RIGHT and her expression. Key pose for listening: lift her screen-right hand completely off the record and press the fingertips gently against the screen-right headphone earcup, just below her star. Fingers naturally curved following the cup, back of hand visible, thumb near jaw, wrist just below earcup. Bent elbow projects out to the right at chest height, purple and white bell sleeve drapes by gravity with the little frill at wrist. The arm is anatomically connected to the original shoulder. Expose the now-empty record. She slightly tips her head toward that earcup, both eyes open, focused soft smile with closed mouth. Leave screen-left arm and hand on its record exactly as drawn. No extra hand.
@@ -995,7 +997,7 @@ Edit image 1 of the girl already holding her headphone in a listening gesture. C
 
 ### [m01](../app/public/characters/gemini/frames/m01.webp) · 双手松开
 
-参考 [base](../app/public/characters/gemini/frames/base.png)、[m02](../app/public/characters/gemini/frames/m02.webp)
+参考 [base](../app/public/characters/gemini/frames/base.webp)、[m02](../app/public/characters/gemini/frames/m02.webp)
 
 ```text
 Precise in-between pose exactly halfway from image 1 to image 2. Both wrists have just started lifting from the discs and moving inward. Hands over vinyl, fingertips still angled down outward with tips near x310 and x1150 at y874, a breath above the records. Elbows barely lifting, her open smile is almost like image 1 but her pupils start looking downward. Original console perfectly locked.
@@ -1003,7 +1005,7 @@ Precise in-between pose exactly halfway from image 1 to image 2. Both wrists hav
 
 ### [m02](../app/public/characters/gemini/frames/m02.webp) · 抬腕
 
-参考 [base](../app/public/characters/gemini/frames/base.png)、[m07](../app/public/characters/gemini/frames/m07.webp)
+参考 [base](../app/public/characters/gemini/frames/base.webp)、[m07](../app/public/characters/gemini/frames/m07.webp)
 
 ```text
 Draw an exact in-between halfway between image 1 and image 2. Lift both wrists up halfway towards her belt. Fingertips on the left side at x392 y827. Fingertips on the right side at x1075 y827. BOTH hands suspended just ABOVE their vinyl records, long graceful fingers directed mostly DOWN, not yet near the pads. Elbows start to spread, hands suspended below the sleeve cuffs. Her chin tilts down about half the amount seen in image 2, both eyes looking slightly down and her smile still open. No change to outfit or deck.
@@ -1027,7 +1029,7 @@ Draw the frame just BEFORE image 1. Both raised hands drift OUTWARD away from ce
 
 ### [m07](../app/public/characters/gemini/frames/m07.webp) · 悬在灯键上方
 
-参考 [base](../app/public/characters/gemini/frames/base.png)、[m03](../app/public/characters/gemini/frames/m03.webp)
+参考 [base](../app/public/characters/gemini/frames/base.webp)、[m03](../app/public/characters/gemini/frames/m03.webp)
 
 ```text
 Draw an exact animation in-between 50 percent from image 1 to image 2. Her hands are moving inwards in coordinated gentle arcs. Both hands are suspended in midair, wrists raised near y=745. Relaxed, long slightly curling fingers pointing DOWN over the INNER rear edges of the two vinyl discs (fingertips near x=425 and x=1020, y=842). There is air below the fingertips. Neither hand reaches the colored keys yet. Move elbows subtly outward. Head and gaze move halfway down toward the console, small parted smile. Keep desk unchanged.
@@ -1043,7 +1045,7 @@ Make a new frame exactly halfway from image 1 toward image 2 just before tapping
 
 ### [m03](../app/public/characters/gemini/frames/m03.webp) · 按下灯键
 
-参考 [base](../app/public/characters/gemini/frames/base.png)
+参考 [base](../app/public/characters/gemini/frames/base.webp)
 
 ```text
 DJ mixing action, first contact on the beat. Bring both hands INWARD off the vinyl discs over to the two colored pad banks. Her screen-left hand arches delicately from its sleeve to touch the top pink pad on the LEFT pad bank (index fingertip x=560 y=909), screen-right hand touches the top pink pad on the RIGHT bank (index fingertip x=886 y=909). Relaxed wrists, other fingers gently bent softly spread over adjacent pads, visible back of each hand, coordinated natural reach with elbows out and forearms angled inward. Keep both faders unchanged. Leave vinyl discs completely clear. Tilt chin down a little, look down attentively at the pads with both pink and gold eyes visible and lips softly closed in a tiny smile. Keep torso centered.

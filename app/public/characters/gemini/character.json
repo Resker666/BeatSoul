@@ -76,49 +76,49 @@
   },
   "frames": {
     "base": {
-      "file": "frames/base.png",
+      "file": "frames/base.webp",
       "left": 45,
       "right": 1402,
       "floor": 1073
     },
     "n01": {
-      "file": "frames/n01.png",
+      "file": "frames/n01.webp",
       "left": 45,
       "right": 1403,
       "floor": 1074
     },
     "n05": {
-      "file": "frames/n05.png",
+      "file": "frames/n05.webp",
       "left": 46,
       "right": 1402,
       "floor": 1073
     },
     "lift": {
-      "file": "frames/lift.png",
+      "file": "frames/lift.webp",
       "left": 46,
       "right": 1401,
       "floor": 1073
     },
     "n03": {
-      "file": "frames/n03.png",
+      "file": "frames/n03.webp",
       "left": 46,
       "right": 1402,
       "floor": 1073
     },
     "n06": {
-      "file": "frames/n06.png",
+      "file": "frames/n06.webp",
       "left": 46,
       "right": 1402,
       "floor": 1073
     },
     "n02": {
-      "file": "frames/n02.png",
+      "file": "frames/n02.webp",
       "left": 46,
       "right": 1402,
       "floor": 1072
     },
     "nod": {
-      "file": "frames/nod.png",
+      "file": "frames/nod.webp",
       "left": 46,
       "right": 1402,
       "floor": 1073

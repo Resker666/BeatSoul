@@ -3,11 +3,7 @@ import { characters } from '../src/frames/characters'
 import { clips } from '../src/frames/score'
 import { order, frameCount, pose, rehearsal, Show } from '../src/frames/hd'
 
-const packs = [
-  { id: 'chatgpt', pngCount: 5 },
-  { id: 'gemini', pngCount: 8 },
-  { id: 'deepseek', pngCount: 1 },
-].map(({ id, pngCount }) => ({ ...characters.find((c) => c.id === id)!, pngCount }))
+const packs = ['chatgpt', 'gemini', 'deepseek'].map((id) => characters.find((c) => c.id === id)!)
 
 describe('whole-frame playback', () => {
   it.each(packs)('loops $name with one neutral handoff and no unused drawings', (pack) => {
@@ -64,11 +60,10 @@ describe('whole-frame playback', () => {
     expect(loud).toEqual(new Set(['nod', 'listen', 'mix']))
   })
 
-  it.each(packs)('assigns exactly one original to each $name drawing', (pack) => {
-    const files = Object.values(pack.frames).map((g) => g.file)
-    expect(new Set(files).size).toBe(127)
-    expect(files.filter((file) => file.endsWith('.png'))).toHaveLength(pack.pngCount)
-    expect(files.filter((file) => file.endsWith('.webp'))).toHaveLength(127 - pack.pngCount)
+  it.each(packs)('maps each $name drawing to its matching WebP file', (pack) => {
+    for (const [id, frame] of Object.entries(pack.frames)) {
+      expect(frame.file).toBe(`frames/${id}.webp`)
+    }
   })
 
   it.each([90, 120, 150])('displays all 334 positions at 60 Hz and %d BPM', (bpm) => {
