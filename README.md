@@ -1,6 +1,6 @@
 # BeatSoul
 
-用桌面浏览器打开 `release/BeatSoul.html`，等原画载入后按空格播放，也可以把自己的音乐拖入窗口。离线版约 569 MiB，包含 ChatGPT 白龙、DeepSeek 鲸歌、Gemini 星猫、月夜和深海两座舞台，以及两首试听曲。
+用桌面浏览器打开 `release/BeatSoul.html`，等原画载入后按空格播放，也可以把自己的音乐拖入窗口。Q85 离线版约 128 MiB，包含 ChatGPT 白龙、DeepSeek 鲸歌、Gemini 星猫、月夜和深海两座舞台，以及两首试听曲。
 
 ## 播放
 
@@ -13,7 +13,7 @@
 
 开发工程集中在 [app/](app/)，[docs/](docs/) 保存设计和验证记录，[release/](release/) 只放可双击打开的正式版。
 
-以下命令在 BeatSoul 根目录执行，需要 Node.js 22.12 或更高版本。首次安装依赖时运行 `npm --prefix app ci`。在 Windows PowerShell 中可将 `npm` 换为 `npm.cmd`。
+以下命令在 BeatSoul 根目录执行，需要 Node.js 22.12 或更高版本。构建发布版还需要可在终端调用的 FFmpeg，且包含 `libwebp` 编码器。首次安装依赖时运行 `npm --prefix app ci`。在 Windows PowerShell 中可将 `npm` 换为 `npm.cmd`。
 
 | 命令 | 结果 |
 | --- | --- |
@@ -22,7 +22,7 @@
 | `npm --prefix app run build` | 检查类型，编译网页并生成唯一离线文件 `release/BeatSoul.html` |
 | `npm --prefix app run preview` | 通过本机服务预览刚构建的网页 |
 
-[app/index.html](app/index.html) 是唯一开发入口。构建先生成 `app/dist/` 供本机预览，再将同一份网页、脚本、样式和媒体打进 `release/BeatSoul.html`。在 `app/` 目录中可直接运行 `npm run dev`、`npm test` 和 `npm run build`。`npm run portable` 与 `npm run build` 生成相同文件。
+[app/index.html](app/index.html) 是唯一开发入口。开发时使用无损原画。发布时从原图生成 WebP Q85 副本，保留原分辨率和透明度，不改写源文件。`app/dist/` 网页预览与 `release/BeatSoul.html` 离线版共用这批副本。在 `app/` 目录中可直接运行 `npm run dev`、`npm test` 和 `npm run build`。`npm run portable` 与 `npm run build` 生成相同文件。
 
 [app/package.json](app/package.json) 统一管理命令、依赖和 Prettier 格式设置。本机缓存、历史版本和参考资料放在 `app/.local/`，不参与构建。
 

@@ -5,9 +5,10 @@
 ## 一次构建生成网页和离线版
 
 1. 在项目根目录运行 `npm --prefix app run build`，先执行 TypeScript 检查，再运行 [app/tools/portable.mjs](../app/tools/portable.mjs)。兼容命令 `npm --prefix app run portable` 调用同一流程。
-2. [packs.mjs](../app/tools/packs.mjs) 扫描 `app/public/characters/` 下的角色目录，按目录名排序并读取各自的 `character.json`。Vite 将清单编入程序，在 `app/dist/` 生成本机预览所需的网页、脚本、样式和静态资源。角色设定留在 `docs/`。
-3. 打包脚本内联代码、样式和图标。每张原画、舞台背景和内置曲目分别写入独立的数据块，避免把全部资源拼成一个超长字符串。写入临时文件成功后才替换 `release/BeatSoul.html`。导入歌曲、参考图、测试输出和历史归档均不参与打包。
-4. [assets.ts](../app/src/assets.ts) 在离线模式下按需将对应的数据块转换为本地 Blob URL，移除已解码的数据块并缓存 URL。网页模式直接读取相对路径。共享背景在离线文件中只保存一份。
+2. [packs.mjs](../app/tools/packs.mjs) 扫描 `app/public/characters/` 下的角色目录，按目录名排序并读取各自的 `character.json`。开发时直接读取 `app/public/` 下的无损原画。发布时，打包脚本复制清单，将原画路径统一为 `.webp`，并把发布清单交给 Vite 编译。不同源图若对应同一输出路径，构建会报错。
+3. FFmpeg 使用 libwebp 将清单中的每张原画从源文件编码到 `app/dist/`，颜色质量为 Q85，透明通道无损，保留原始尺寸。图标、舞台和内置曲目直接复制。网页预览和离线版使用同一份媒体。
+4. 打包脚本内联代码、样式和图标。每张原画、舞台背景和内置曲目分别写入独立的数据块，避免把全部资源拼成一个超长字符串。写入临时文件成功后才替换 `release/BeatSoul.html`。导入歌曲、参考图、测试输出和历史归档均不参与打包。
+5. [assets.ts](../app/src/assets.ts) 在离线模式下按需将对应的数据块转换为本地 Blob URL，移除已解码的数据块并缓存 URL。网页模式直接读取相对路径。共享背景在离线文件中只保存一份。
 
 ## 从声音到动作
 

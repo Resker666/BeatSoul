@@ -1,10 +1,9 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 
-// Use the same registration and asset list in the dev server and the portable build.
+// Dev and release builds start from the same validated source manifests.
 const root = resolve(import.meta.dirname, '../public/characters')
 export const packs = []
-export const media = new Set()
 for (const entry of readdirSync(root, { withFileTypes: true })) {
   if (!entry.isDirectory()) continue
   const id = entry.name
@@ -12,12 +11,11 @@ for (const entry of readdirSync(root, { withFileTypes: true })) {
   if (!/^[a-z0-9-]+$/.test(id)) throw new Error('Invalid character folder: ' + id)
   const pack = JSON.parse(readFileSync(manifest, 'utf8'))
   if (!/^stages\/[\w-]+\.(webp|png)$/.test(pack.background)) throw new Error('Invalid stage for ' + id)
-  media.add(pack.background)
+  const drawings = new Set()
   for (const { file } of Object.values(pack.frames)) {
-    const path = 'characters/' + id + '/' + file
-    if (!/^frames\/[\w-]+\.(webp|png)$/.test(file) || media.has(path))
+    if (!/^frames\/[\w-]+\.(webp|png)$/.test(file) || drawings.has(file))
       throw new Error('Invalid or duplicate drawing for ' + id + ': ' + file)
-    media.add(path)
+    drawings.add(file)
   }
   packs.push({ ...pack, id })
 }
