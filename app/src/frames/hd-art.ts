@@ -28,8 +28,26 @@ export function sizeStage(canvas: HTMLCanvasElement) {
   return true
 }
 
-export async function loadHD(character: Character, progress: (loaded: number, total: number) => void) {
+export async function loadHD(
+  character: Character,
+  progress: (loaded: number, total: number) => void,
+  images?: ReadonlyMap<string, Blob>,
+) {
   const { frames: guides, size, id } = character
+  // Imported URLs belong to one active scene. Keep only File slices between switches.
+  const urls: string[] = []
+  let disposed = false
+  function source(path: string, prefix = '') {
+    if (!images) return asset(prefix + path)
+    const url = URL.createObjectURL(images.get(path)!)
+    urls.push(url)
+    return url
+  }
+  function dispose() {
+    disposed = true
+    for (const url of urls) URL.revokeObjectURL(url)
+    urls.length = 0
+  }
   const sources = new Map<Pose, HTMLImageElement>()
   // Cache one small preview per drawing while the source is decoded. Building a
   // new strip during playback must not force a whole clip of WebP decodes.
@@ -46,10 +64,11 @@ export async function loadHD(character: Character, progress: (loaded: number, to
     while (pending.length) {
       const key = pending.shift()!
       const image = new Image()
-      image.src = asset('characters/' + id + '/' + guides[key].file)
+      image.src = source(guides[key].file, 'characters/' + id + '/')
       await image.decode().catch((cause: unknown) => {
         throw Error('Unable to load drawing ' + key, { cause })
       })
+      if (disposed) return
       // The deck anchors set the crop. Allow one pixel of rounding at the transparent edges.
       if (Math.abs(image.naturalWidth - size[0]) > 1 || Math.abs(image.naturalHeight - size[1]) > 1)
         throw Error('Unexpected drawing size for ' + key)
@@ -60,8 +79,14 @@ export async function loadHD(character: Character, progress: (loaded: number, to
     }
   }
   const background = new Image()
-  background.src = asset(character.background)
-  await Promise.all([background.decode(), ...Array.from({ length: 4 }, worker)])
+  try {
+    background.src = source(character.background)
+    await Promise.all([background.decode(), ...Array.from({ length: 4 }, worker)])
+  } catch (error) {
+    pending.length = 0
+    dispose()
+    throw error
+  }
 
   function paintPose(canvas: HTMLCanvasElement, key: Pose) {
     const r = stageWindow(guides[key])
@@ -96,5 +121,5 @@ export async function loadHD(character: Character, progress: (loaded: number, to
     ctx.drawImage(sources.get(key)!, x, y, side, side, 0, 0, temp.width, temp.height)
     return temp.toDataURL()
   }
-  return { character, background, paint, portrait, thumbnail }
+  return { character, background, paint, portrait, thumbnail, dispose }
 }

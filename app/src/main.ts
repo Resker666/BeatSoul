@@ -1,5 +1,6 @@
 import './frames/style.css'
 import { characters, type Character } from './frames/characters'
+import { PackError, readCharacterPack } from './frames/character-pack'
 import { Player } from './audio/player'
 import { silence, type Features } from './audio/analysis'
 import { BeatTracker, isLocked, type Beat } from './beat/tracker'
@@ -29,11 +30,18 @@ async function start() {
   mountIcons()
   const art = byId<HTMLCanvasElement>('performer')
   const loading = byId('loading')
-  const load = (character: Character) =>
-    loadHD(character, (loaded, total) => {
-      loading.textContent = `正在载入 ${character.name}　${loaded} / ${total}`
-    })
-  let atlas = await load(characters.find((c) => c.id === location.hash.slice(1)) ?? characters[0])
+  type Choice = { character: Character; images?: ReadonlyMap<string, Blob> }
+  const load = ({ character, images }: Choice) =>
+    loadHD(
+      character,
+      (loaded, total) => {
+        loading.textContent = `正在载入 ${character.name}　${loaded} / ${total}`
+      },
+      images,
+    )
+  let atlas = await load({
+    character: characters.find((c) => c.id === location.hash.slice(1)) ?? characters[0],
+  })
   let order = atlas.character.sequence
   let sky: Atmosphere
   const audio = document.querySelector('audio')!
@@ -67,18 +75,33 @@ async function start() {
   )
   const rail = document.querySelector('aside')!
   const auto = rail.querySelector<HTMLButtonElement>('[data-select=auto]')!
-  const picker = byId('characters')
-  const switches = characters.map((character) => {
+  const picker = byId('character-list')
+  const importButton = button('import-character')
+  const packFile = input('pack-file')
+  const switches = new Map<Character, HTMLButtonElement>()
+  function addCharacter(choice: Choice) {
+    const { character, images } = choice
     const b = document.createElement('button')
-    b.textContent = character.name
-    b.dataset.character = character.id
-    b.onclick = () => switchTo(character)
+    b.title = character.name + (images ? ' · 导入' : '')
+    b.appendChild(document.createElement('span')).textContent = b.title
+    b.dataset.character = images ? 'pack:' + character.id : character.id
+    b.onclick = () => switchTo(choice)
     picker.append(b)
-    return b
-  })
-  picker.hidden = switches.length === 1
+    switches.set(character, b)
+  }
+  for (const character of characters) addCharacter({ character })
+  importButton.disabled = false
+  importButton.onclick = () => packFile.click()
+  packFile.onchange = () => {
+    const file = packFile.files?.[0]
+    packFile.value = ''
+    if (file) void switchTo(file)
+  }
+  function revealCharacter() {
+    switches.get(atlas.character)!.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }
   function mountCharacter() {
-    const { name, title, colors, id, actions, sequence } = atlas.character
+    const { name, title, colors, actions, sequence } = atlas.character
     order = sequence
     document.title = name + ' · ' + title + ' · BeatSoul'
     byId('character-name').textContent = name
@@ -86,7 +109,8 @@ async function start() {
     byId('backdrop').style.backgroundImage = `url("${atlas.background.src}")`
     document.documentElement.style.setProperty('--ice', colors.highlight)
     sky = new Atmosphere(byId<HTMLCanvasElement>('air'), reduce, colors)
-    for (const b of switches) pressed(b, b.dataset.character === id)
+    for (const [character, b] of switches) pressed(b, character === atlas.character)
+    revealCharacter()
 
     // Matching clip names can refer to different artwork in another pack.
     strip = []
@@ -110,23 +134,40 @@ async function start() {
     }
   }
 
-  async function switchTo(next: Character) {
-    if (atlas.character === next) return
-    for (const b of switches) b.disabled = true
+  async function switchTo(target: Choice | File) {
+    const importing = target instanceof File
+    if (importButton.disabled || (!importing && atlas.character === target.character)) return
+    importButton.disabled = true
+    for (const b of switches.values()) b.disabled = true
+    loading.textContent = importing ? '正在检查角色包…' : '正在载入原画…'
     loading.hidden = false
     try {
+      const next = importing ? await readCharacterPack(target) : target
+      if (importing && picker.querySelector('[data-character="pack:' + next.character.id + '"]')) {
+        notice('这个角色包已导入，请在顶部切换。')
+        return
+      }
       // Keep the current scene live during decoding. Music and beat stay on their own clock.
+      const previous = atlas
       atlas = await load(next)
+      if (importing) addCharacter(next)
       mountCharacter()
+      previous.dispose()
       lastSky = -1
       show = makeShow()
       choose('auto')
       if (live) render(show.read(audio.currentTime, beat, features.energy, features.onset, selection))
     } catch (error) {
-      console.error(error)
-      notice('角色加载失败，请重新选择。')
+      if (importing) {
+        const detail = error instanceof PackError ? error.message : '请检查角色清单和图片'
+        notice('导入失败，' + detail + '。')
+      } else {
+        console.error(error)
+        notice('角色加载失败，请重新选择。')
+      }
     } finally {
-      for (const b of switches) b.disabled = false
+      importButton.disabled = false
+      for (const b of switches.values()) b.disabled = false
       loading.hidden = true
     }
   }
@@ -288,7 +329,12 @@ async function start() {
   document.ondragover = (e) => e.preventDefault()
   document.ondrop = (e) => {
     e.preventDefault()
-    importSong(e.dataTransfer?.files ?? null)
+    const files = e.dataTransfer?.files
+    if (!files) return
+    const pack = Array.from(files).find((file) => /\.beatsoul$/i.test(file.name))
+    if (!pack) importSong(files)
+    else if (files.length === 1) void switchTo(pack)
+    else notice('请单独拖入一个角色包。')
   }
   button('rehearse').onclick = () => {
     if (!live) return
@@ -352,6 +398,7 @@ async function start() {
   audio.addEventListener('durationchange', invalidate)
   const resize = new ResizeObserver(() => {
     invalidate()
+    revealCharacter()
     if (sizeStage(art) && screen) atlas.paint(art, screen.clip, screen.frame)
   })
   resize.observe(
@@ -361,6 +408,7 @@ async function start() {
       : {},
   )
   resize.observe(byId('air'))
+  resize.observe(picker)
   function draw(now: number) {
     timer = requestAnimationFrame(draw)
     const stamp = live ? audio.currentTime : position * 0.5
@@ -398,6 +446,7 @@ async function start() {
     if (e.persisted) return
     resize.disconnect()
     cancelAnimationFrame(timer)
+    atlas.dispose()
     player.dispose()
   })
 }
