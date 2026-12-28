@@ -1,15 +1,13 @@
 # BeatSoul
 
-
-
-用桌面浏览器打开这一个文件即可。等原画载入后按空格播放，也可以把自己的音乐拖入窗口。文件约 393 MiB，已包含 ChatGPT 白龙、Gemini 星猫、月夜舞台和两首试听曲。
+用桌面浏览器打开 `release/BeatSoul.html`，等原画载入后按空格播放，也可以把自己的音乐拖入窗口。离线版约 569 MiB，包含 ChatGPT 白龙、DeepSeek 鲸歌、Gemini 星猫、月夜和深海两座舞台，以及两首试听曲。
 
 ## 播放
 
-- **切换角色**默认选中 ChatGPT。点顶部的 Gemini 即可切到星猫，保留歌曲、进度和播放状态，动作恢复为自动选择。
-- **音乐跟拍**默认开启。两位角色都会随音乐强弱切换动作，在自动编排下临近曲终时俯身谢幕。点选动作后，角色会在当前动作结束时切换。点「自动编排」恢复自动切换。
-- **逐帧排练**在 120 BPM 下，白龙和星猫各有 16 组动作，每轮 28 秒。第 24 秒白龙展翼欢呼，星猫举起双手做猫爪欢呼，第 26 秒开始谢幕。选择任一动作可单独循环。点击底部缩略图暂停，用左右键翻帧，用空格继续。
-- **导入音乐**支持多选。歌曲和节拍分析在当前浏览器内处理，刷新后清空本地选择。低内存设备首次加载可能较慢。
+- **切换角色**　默认选中 ChatGPT。点顶部的角色名即可切换，歌曲、进度和播放状态保持不变，动作恢复为自动选择。
+- **音乐跟拍**　默认开启。三位角色都会随音乐强弱切换动作，在自动编排下临近曲终时俯身谢幕。点选动作后，角色会在当前动作结束时切换。点「自动编排」恢复自动切换。
+- **逐帧排练**　选择「全部连播」即可看完当前角色的 16 组动作。120 BPM 下每轮 28 秒，最后 4 秒依次为角色专属欢呼和俯身谢幕。选择任一动作可单独循环。点击底部缩略图暂停，用左右键翻帧，用空格继续。
+- **导入音乐**　支持多选。歌曲和节拍分析在当前浏览器内处理，刷新后清空本地选择。低内存设备首次加载可能较慢。
 
 ## 开发与发布
 
@@ -34,10 +32,8 @@
 | --- | --- |
 | 音频、节拍与画面如何联动 | [架构说明](docs/architecture.md) · [主程序](app/src/main.ts) |
 | 动作顺序、拍点与谢幕 | [动作表](app/src/frames/score.ts) · [逐帧编排](app/src/frames/hd.ts) |
-| 角色、高清原画及唱台对齐 | [白龙](app/public/characters/chatgpt/character.json) · [星猫](app/public/characters/gemini/character.json) · [整帧绘制](app/src/frames/hd-art.ts) |
-| 各组动作与实测记录 | [白龙 16 组动作](docs/white-dragon-16.md) · [星猫 16 组动作](docs/gemini.md) |
+| 角色、高清原画及唱台对齐 | [白龙](app/public/characters/chatgpt/character.json) · [鲸歌](app/public/characters/deepseek/character.json) · [星猫](app/public/characters/gemini/character.json) · [整帧绘制](app/src/frames/hd-art.ts) |
+| 各组动作与实测记录 | [白龙 16 组动作](docs/white-dragon-16.md) · [鲸歌 16 组动作](docs/architecture.md#原画与扩展) · [星猫 16 组动作](docs/gemini.md) |
 | 单文件如何生成 | [打包脚本](app/tools/portable.mjs) |
 
-如已安装 Python、Playwright 和 Chromium，运行 `python -B app/tests/offline.py` 检查离线启动、播放中切换角色、内置歌曲、导入、全屏和曲终谢幕。`python -B app/tests/hd.py` 分别遍历两位角色的 334 个播放位置，并检查手机布局。设置环境变量 `BEATSOUL_URL` 为本机预览根地址后，`hd.py` 还会检查网页。`python -B app/tests/hd_sync.py` 检查白龙三档速度的跟拍，命令后追加 `gemini` 可改测星猫。
-
-星猫的造型参考[第二版三视图](docs/character-review/Gemini-turnaround-v2.png)。DeepSeek 暂时只有[角色设定](docs/character-review/index.html)。早期样片和测试报告用于追溯设计过程。
+如已安装 Python、Playwright 和 Chromium，运行 `python -B app/tests/offline.py` 检查离线启动、播放中切换角色、内置歌曲、导入、全屏和曲终谢幕。`python -B app/tests/hd.py` 遍历三位角色的全部播放位置，并检查手机布局。设置环境变量 `BEATSOUL_URL` 为本机预览根地址后，`hd.py` 还会检查网页。`python -B app/tests/hd_sync.py` 检查白龙三档速度的跟拍，命令后追加 `deepseek` 或 `gemini` 可改测鲸歌或星猫。

@@ -57,21 +57,22 @@ def check_release(browser):
     bpm = int(page.inner_text('#tempo').split()[0])
     assert 117 <= bpm <= 123, bpm
     # Switching packs must preserve the playing track, detected beat and audio clock.
-    before = page.eval_on_selector('audio', 'a=>a.currentTime')
-    page.click('[data-character="gemini"]')
-    expect(page.locator('#character-name')).to_have_text('Gemini', timeout=15000)
-    expect(page.locator('[data-select]')).to_have_count(17)
-    expect(page.locator('#title')).to_have_text('120 BPM.wav')
-    expect(page.locator('audio')).to_have_js_property('paused', False)
-    assert page.eval_on_selector('audio', 'a=>a.currentTime') >= before
-    assert 117 <= int(page.inner_text('#tempo').split()[0]) <= 123
+    for name in ('DeepSeek', 'Gemini'):
+        before = page.eval_on_selector('audio', 'a=>a.currentTime')
+        page.click(f'[data-character="{name.lower()}"]')
+        expect(page.locator('#character-name')).to_have_text(name, timeout=30000)
+        expect(page.locator('[data-select]')).to_have_count(17)
+        expect(page.locator('#title')).to_have_text('120 BPM.wav')
+        expect(page.locator('audio')).to_have_js_property('paused', False)
+        assert page.eval_on_selector('audio', 'a=>a.currentTime') >= before
+        assert 117 <= int(page.inner_text('#tempo').split()[0]) <= 123
+        check_portraits(page)
     for action, key in [('peace','p09'), ('wave','v07'), ('cheer','h06'), ('wings','w08')]:
         page.click(f'[data-select={action}]')
         page.wait_for_function("pose=>document.querySelector('#performer').dataset.pose===pose", arg=key, timeout=5000)
     page.click('[data-select=auto]')
     page.eval_on_selector('audio','a=>a.currentTime=a.duration-2.6')
     page.wait_for_function("document.querySelector('#performer').dataset.pose==='f07'", timeout=3000)
-    check_portraits(page)
     # Importing while rehearsing must switch back to the live clock and forget the previous tempo.
     page.click('#rehearse')
     expect(page.locator('audio')).to_have_js_property('paused', True)
@@ -83,7 +84,7 @@ def check_release(browser):
     assert 87 <= int(page.inner_text('#tempo').split()[0]) <= 93
     assert not errors, errors
     assert [p.name for p in RELEASE.parent.glob('*.html')] == ['BeatSoul.html']
-    print(browser.version, 'single HTML, ChatGPT + Gemini, fullscreen, both songs, import, BPM:', bpm)
+    print(browser.version, 'single HTML, ChatGPT + DeepSeek + Gemini, fullscreen, both songs, import, BPM:', bpm)
     page.close()
 
 

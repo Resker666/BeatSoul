@@ -82,24 +82,29 @@ def check(page, offline):
     assert metrics["counts"] == [13,27,25,13,15,15,17,25,15,23,23,27,23,27,27,19], metrics
     assert metrics["unique"] == 127 and metrics["n"] == sum(metrics["counts"]), metrics
     assert metrics["width"]<=4 and metrics["floor"]<=3 and abs(metrics['ratio']-1)<.02, metrics
-    # Both packs use pose IDs like "base" and "nod". The images must not leak across packs.
+    # The same pose IDs must render different artwork for each character.
     page.click('[data-select=nod]')
     thumb = page.locator('#strip canvas').first
     original = thumb.evaluate('c=>c.toDataURL()')
-    page.click('[data-character=gemini]')
-    expect(page.locator('#character-name')).to_have_text('Gemini', timeout=30000)
-    expect(page.locator('aside')).to_be_visible()
-    expect(page.locator('#strip button')).to_have_count(13)
-    assert page.locator('aside button').evaluate_all('bs=>bs.map(b=>b.dataset.select)') == ['auto', *moves]
-    expect(page.locator('[data-select=wings]')).to_have_text('猫爪欢呼')
-    assert thumb.evaluate('c=>c.toDataURL()') != original
-    result = measure(page, moves)
-    print('Gemini',result,flush=True)
-    assert result['unique']==127 and result['n']==334,result
-    assert result['counts']==metrics['counts'],result
-    assert result['floor']<=3 and result['width']<=4,result
-    page.keyboard.press('ArrowRight')
-    expect(art).to_have_attribute('data-frame','0')
+    previews = {original}
+    for name, label in [('Gemini', '猫爪欢呼'), ('DeepSeek', '鲸跃欢呼')]:
+        page.click(f'[data-character={name.lower()}]')
+        expect(page.locator('#character-name')).to_have_text(name, timeout=30000)
+        expect(page.locator('aside')).to_be_visible()
+        expect(art).to_have_attribute('data-clip','idle')
+        expect(page.locator('#strip button')).to_have_count(13)
+        assert page.locator('aside button').evaluate_all('bs=>bs.map(b=>b.dataset.select)') == ['auto', *moves]
+        expect(page.locator('[data-select=wings]')).to_have_text(label)
+        base = thumb.evaluate('c=>c.toDataURL()')
+        assert base not in previews
+        previews.add(base)
+        result = measure(page, moves)
+        print(name, result, flush=True)
+        assert result['unique'] == 127 and result['n'] == 334, result
+        assert result['counts'] == metrics['counts'], result
+        assert result['floor']<=3 and result['width']<=4, result
+        page.keyboard.press('ArrowRight')
+        expect(art).to_have_attribute('data-frame','0')
     page.keyboard.press('ArrowLeft')
     expect(art).to_have_attribute('data-frame','18')
     page.click('[data-select=auto]')
@@ -109,7 +114,8 @@ def check(page, offline):
     page.keyboard.press('ArrowRight')
     expect(art).to_have_attribute('data-clip','idle')
     for clip, index, key in [('left', 7, 'l06'), ('scratch', 7, 's04'), ('duet', 8, 'b07'),
-                             ('monitor', 12, 'd11'), ('listen', 13, 'e12'), ('sway', 6, 'r04'),
+                             ('mix', 7, 'm03'), ('mix', 12, 'm05'), ('monitor', 12, 'd11'),
+                             ('listen', 13, 'e12'), ('sway', 6, 'r04'),
                              ('sway', 17, 'a05'), ('toss', 13, 't07'), ('peace', 11, 'p09'),
                              ('wave', 9, 'v07'), ('wave', 16, 'v07'), ('dream', 8, 'c04'),
                              ('cheer', 13, 'h06'), ('wings', 13, 'w08'), ('bow', 9, 'f07')]:
@@ -149,7 +155,7 @@ def check(page, offline):
         page.wait_for_timeout(160)
         expect(art).to_have_attribute('data-pose','d11')
         assert page.evaluate("""()=>Array.from(document.querySelectorAll(
-          '#performer,#play,#strip button,aside button,nav button'
+          '#performer,#play,#strip button,aside button,nav button,#characters button'
         )).every(e=>{
           const r=e.getBoundingClientRect()
           return r.left>=-1 && r.top>=-1 && r.width>0 && r.height>0 &&

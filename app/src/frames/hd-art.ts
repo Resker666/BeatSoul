@@ -50,7 +50,8 @@ export async function loadHD(character: Character, progress: (loaded: number, to
       await image.decode().catch((cause: unknown) => {
         throw Error('Unable to load drawing ' + key, { cause })
       })
-      if (image.naturalWidth !== size[0] || image.naturalHeight !== size[1])
+      // The deck anchors set the crop. Allow one pixel of rounding at the transparent edges.
+      if (Math.abs(image.naturalWidth - size[0]) > 1 || Math.abs(image.naturalHeight - size[1]) > 1)
         throw Error('Unexpected drawing size for ' + key)
       sources.set(key, image)
       paintPose(temp, key)

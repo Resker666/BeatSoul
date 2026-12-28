@@ -1,16 +1,15 @@
 // In offline mode decode only the requested pack, and keep one URL per resource.
-const packed = document.getElementById('packed-assets')
+const offline = !!document.querySelector('script[id^="packed:"]')
 const urls = new Map<string, string>()
-const resources: Record<string, string> | null = packed && JSON.parse(packed.textContent!)
-packed?.remove()
 
 export function asset(path: string) {
-  if (!resources) return './' + path
+  if (!offline) return './' + path
   const ready = urls.get(path)
   if (ready) return ready
-  if (!resources[path]) throw Error('Missing asset: ' + path)
-  const binary = atob(resources[path])
-  delete resources[path]
+  const packed = document.getElementById('packed:' + path)
+  if (!packed) throw Error('Missing asset: ' + path)
+  const binary = atob(packed.textContent!)
+  packed.remove()
   const bytes = new Uint8Array(binary.length)
   for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i)
   const type = path.endsWith('.mp3') ? 'audio/mpeg' : path.endsWith('.png') ? 'image/png' : 'image/webp'

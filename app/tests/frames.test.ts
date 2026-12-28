@@ -3,10 +3,14 @@ import { characters } from '../src/frames/characters'
 import { clips } from '../src/frames/score'
 import { order, frameCount, pose, rehearsal, Show } from '../src/frames/hd'
 
-const fullPacks = ['chatgpt', 'gemini'].map((id) => characters.find((c) => c.id === id)!)
+const packs = [
+  { id: 'chatgpt', pngCount: 5 },
+  { id: 'gemini', pngCount: 8 },
+  { id: 'deepseek', pngCount: 1 },
+].map(({ id, pngCount }) => ({ ...characters.find((c) => c.id === id)!, pngCount }))
 
 describe('whole-frame playback', () => {
-  it.each(fullPacks)('loops $name with one neutral handoff and no unused drawings', (pack) => {
+  it.each(packs)('loops $name with one neutral handoff and no unused drawings', (pack) => {
     expect(pack.sequence).toEqual(order)
     expect(pack.sequence).toHaveLength(16)
     const used = new Set()
@@ -26,8 +30,7 @@ describe('whole-frame playback', () => {
     expect(rehearsal(beats, 'auto', pack.sequence)).toEqual(rehearsal(0, 'auto', pack.sequence))
   })
 
-  it('spaces out Gemini audience gestures and scratches in strong music', () => {
-    const pack = characters.find((c) => c.id === 'gemini')!
+  it.each(packs)('spaces out $name audience gestures and scratches in strong music', (pack) => {
     const show = new Show(0, pack.sequence)
     const seen: string[] = []
     const records = ['left', 'scratch', 'duet']
@@ -61,12 +64,11 @@ describe('whole-frame playback', () => {
     expect(loud).toEqual(new Set(['nod', 'listen', 'mix']))
   })
 
-  it.each(fullPacks)('assigns exactly one original to each $name drawing', (pack) => {
+  it.each(packs)('assigns exactly one original to each $name drawing', (pack) => {
     const files = Object.values(pack.frames).map((g) => g.file)
     expect(new Set(files).size).toBe(127)
-    const pngCount = pack.id === 'chatgpt' ? 5 : 8
-    expect(files.filter((file) => file.endsWith('.png'))).toHaveLength(pngCount)
-    expect(files.filter((file) => file.endsWith('.webp'))).toHaveLength(127 - pngCount)
+    expect(files.filter((file) => file.endsWith('.png'))).toHaveLength(pack.pngCount)
+    expect(files.filter((file) => file.endsWith('.webp'))).toHaveLength(127 - pack.pngCount)
   })
 
   it.each([90, 120, 150])('displays all 334 positions at 60 Hz and %d BPM', (bpm) => {
@@ -117,6 +119,20 @@ it('can preview a standalone audience gesture without any other moves', () => {
     const d = show.read(i / 2, beat, 0.35, 1, 'auto')
     expect(d.clip).toBe('wave')
     expect(d.frame).toBe(rehearsal(i, 'wave').frame)
+  }
+})
+
+it('keeps the hand on the record until a full headphone gesture can start', () => {
+  const show = new Show(0, ['listen'])
+  const searching = { bpm: null, phase: null, confidence: 0 }
+  for (const t of [0, 0.1, 0.2, 0.5]) {
+    const d = show.read(t, searching, 0.7, t % 0.5 === 0 ? 1 : 0, 'auto')
+    expect(pose(d.clip, d.frame)).toBe('base')
+  }
+  const locked = { bpm: 120, phase: 0, confidence: 1 }
+  for (const i of [0, 1, 2, 3, 4]) {
+    const d = show.read(1 + i / 2, locked, 0.7, 1, 'auto')
+    expect(d.frame).toBe(rehearsal(i, 'listen').frame)
   }
 })
 

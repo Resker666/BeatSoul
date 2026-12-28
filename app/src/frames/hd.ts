@@ -473,11 +473,10 @@ export class Show {
       // On the first reliable beat start from the records, even after a seek.
       // A transient before lock can only trigger a small dip and release.
       if (!locked || !active) {
+        const canDip =
+          (this.rest === 'idle' || this.rest === 'nod') && (selection === 'auto' || selection === 'nod')
         const light = age < 0.08 ? 1 : age < 0.16 ? 2 : age < 0.25 ? 1 : 0
-        this.current = drawing(
-          this.rest,
-          selection === 'auto' || selection === 'nod' ? frameStart(this.rest, light) : 0,
-        )
+        this.current = drawing(this.rest, canDip ? frameStart(this.rest, light) : 0)
         return this.current
       }
       this.at = phase < 0.14 ? phase : phase - 1

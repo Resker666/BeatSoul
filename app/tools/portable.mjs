@@ -1,4 +1,4 @@
-import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { build } from 'vite'
 import { media } from './packs.mjs'
@@ -33,30 +33,36 @@ if (
 
 // The manifests are already in the script. Embed shared media only once.
 const files = ['music/tidal.mp3', 'music/orbit.mp3', ...media]
-const pack = {}
-for (const file of files) pack[file] = (await readFile(resolve(distDir, file))).toString('base64')
-const mark = (await readFile(resolve(distDir, 'mark.svg'))).toString('base64')
-const standalone = html
+const mark = await readFile(resolve(distDir, 'mark.svg'), 'base64')
+const pageHtml = html
   .replaceAll('./mark.svg', 'data:image/svg+xml;base64,' + mark)
   .replace(styleTag, () => '<style>' + style.source + '</style>')
   .replace(
     scriptTag,
     () => '<script type="module">' + script.code.replace(/<\/script/gi, '<\\/script') + '</script>',
   )
-  .replace(
-    '</body>',
-    () =>
-      '<script id="packed-assets" type="application/json">' + JSON.stringify(pack) + '</script></body>',
-  )
+
+// Three HD packs exceed the maximum length of a single JavaScript string.
+// Stream one inert script per file, so neither Node nor the player joins them.
+async function* standalone() {
+  const end = pageHtml.lastIndexOf('</body>')
+  if (end < 0) throw new Error('Missing closing body tag')
+  yield pageHtml.slice(0, end)
+  for (const file of files) {
+    const data = await readFile(resolve(distDir, file), 'base64')
+    yield `<script id="packed:${file}" type="application/octet-stream">${data}</script>\n`
+  }
+  yield pageHtml.slice(end)
+}
 
 // Keep the last working player in place if packing fails.
 const target = resolve(releaseDir, 'BeatSoul.html')
 const temporary = target + '.' + process.pid + '.tmp'
 await mkdir(releaseDir, { recursive: true })
 try {
-  await writeFile(temporary, standalone)
+  await writeFile(temporary, standalone())
   await rename(temporary, target)
 } finally {
   await rm(temporary, { force: true })
 }
-console.log(target, (Buffer.byteLength(standalone) / 1024 / 1024).toFixed(2) + ' MiB')
+console.log(target, ((await stat(target)).size / 1024 / 1024).toFixed(2) + ' MiB')

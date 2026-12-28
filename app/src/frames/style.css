@@ -521,6 +521,10 @@ input::-webkit-slider-thumb {
   .brand span {
     display: none;
   }
+  nav button,
+  #characters button {
+    padding: 0 9px;
+  }
   #strip {
     margin: auto;
   }
@@ -897,15 +901,22 @@ input::-webkit-slider-thumb {
     width: 28px;
   }
 }
-@media (max-width: 386px) {
+@media (max-width: 430px) {
   header:has(#characters:not([hidden])) .brand {
     display: none;
   }
   header {
     justify-content: space-between;
+    gap: 4px;
   }
+  header nav {
+    padding: 2px;
+  }
+  nav button,
   #characters button {
-    padding: 0 6px;
+    padding: 0 clamp(3px, 6vw - 16px, 9px);
+    gap: 0;
+    white-space: nowrap;
   }
 }
 @media (prefers-reduced-motion: reduce) {
