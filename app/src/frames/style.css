@@ -149,8 +149,46 @@ nav button[aria-pressed='true'],
   background: #e4d7ff;
   color: #251a48;
 }
+#characters {
+  min-width: 0;
+}
+#character-list {
+  display: flex;
+  overflow-x: auto;
+  border-radius: inherit;
+  scrollbar-width: thin;
+}
+#character-list button {
+  max-width: 100%;
+}
+#character-list button span,
+aside button:not([data-select='auto']) span:last-child,
+.credit span,
+#action {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 #characters button {
+  flex: none;
+  white-space: nowrap;
   padding: 0 14px;
+}
+#character-list button:focus-visible {
+  outline-offset: -2px;
+}
+#characters #import-character {
+  color: var(--ice);
+  gap: 3px;
+}
+#import-character span:first-child {
+  font-size: 18px;
+  line-height: 1;
+}
+@media (max-width: 940px) {
+  #import-character span:last-child {
+    display: none;
+  }
 }
 #characters button[aria-pressed='true'] {
   background: #3e305e;
@@ -206,6 +244,7 @@ main {
 }
 .caption {
   position: absolute;
+  max-width: min(55vw, 450px);
   left: var(--edge);
   bottom: clamp(20px, 4.4vh, 55px);
   text-shadow: 0 2px 12px #080423;
@@ -917,6 +956,16 @@ input::-webkit-slider-thumb {
     padding: 0 clamp(3px, 6vw - 16px, 9px);
     gap: 0;
     white-space: nowrap;
+  }
+}
+@media (max-width: 375px) {
+  header {
+    left: 6px;
+    right: 6px;
+  }
+  #characters button {
+    font-size: 11px;
+    padding: 0 4px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

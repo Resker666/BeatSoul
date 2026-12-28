@@ -1,7 +1,7 @@
 import { frameCount, order, pose, type Pose } from './hd'
 import type { Clip } from './score'
 
-interface Manifest {
+export interface Manifest {
   id: string
   name: string
   title: string
@@ -14,7 +14,7 @@ interface Manifest {
 
 // Only small manifests enter the JS bundle. The images load on selection.
 declare const __CHARACTERS__: Manifest[]
-export const characters = __CHARACTERS__.map((data) => {
+export function prepareCharacter(data: Manifest) {
   const { id } = data
   const sequence = order.filter((clip) => data.actions[clip])
   if (!sequence.length || sequence.length !== Object.keys(data.actions).length)
@@ -27,5 +27,6 @@ export const characters = __CHARACTERS__.map((data) => {
     }
   }
   return { ...data, sequence }
-})
-export type Character = (typeof characters)[number]
+}
+export const characters = __CHARACTERS__.map(prepareCharacter)
+export type Character = ReturnType<typeof prepareCharacter>

@@ -12,7 +12,12 @@
     <canvas id="air" aria-hidden="true"></canvas>
     <header>
       <div class="brand"><img src="./mark.svg" alt="" />BeatSoul<span>高清原画</span></div>
-      <nav id="characters" class="glass" aria-label="切换角色" hidden></nav>
+      <nav id="characters" class="glass" aria-label="切换角色">
+        <div id="character-list"></div>
+        <button id="import-character" aria-label="导入角色" title="导入角色包 (.beatsoul)" disabled>
+          <span aria-hidden="true">＋</span><span>导入角色</span>
+        </button>
+      </nav>
       <nav class="glass" aria-label="播放模式">
         <button id="rehearse" aria-pressed="false">
           <svg
@@ -85,6 +90,7 @@
     <div id="notice" role="status" hidden></div>
     <audio preload="metadata"></audio>
     <input id="file" type="file" hidden accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg" multiple />
+    <input id="pack-file" type="file" hidden accept=".beatsoul" />
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
