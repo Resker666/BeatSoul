@@ -11,6 +11,11 @@ OUT = APP / '.local'
 OUT.mkdir(exist_ok=True)
 
 
+def import_character(page, role):
+    page.set_input_files('#pack-file', str(RELEASE.with_name(role + '.beatsoul')))
+    page.wait_for_selector(f'[data-character="pack:{role}"][aria-pressed=true]', timeout=45000)
+
+
 def pulse(bpm=120, duration=14, rate=44100):
     buf = io.BytesIO()
     with wave.open(buf, 'wb') as wav:

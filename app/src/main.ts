@@ -82,8 +82,14 @@ async function start() {
   function addCharacter(choice: Choice) {
     const { character, images } = choice
     const b = document.createElement('button')
-    b.title = character.name + (images ? ' · 导入' : '')
-    b.appendChild(document.createElement('span')).textContent = b.title
+    const label = b.appendChild(document.createElement('span'))
+    label.textContent = character.name
+    if (images) {
+      const origin = label.appendChild(document.createElement('span'))
+      origin.textContent = ' · 导入'
+      if (!characters.some((c) => c.name === character.name)) origin.className = 'pack-origin'
+    }
+    b.title = label.textContent
     b.dataset.character = images ? 'pack:' + character.id : character.id
     b.onclick = () => switchTo(choice)
     picker.append(b)

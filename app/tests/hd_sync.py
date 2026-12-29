@@ -4,7 +4,7 @@ import os
 import sys
 from statistics import median
 from playwright.sync_api import sync_playwright
-from browser import APP, OUT, RELEASE, pulse
+from browser import APP, OUT, RELEASE, import_character, pulse
 
 site = os.getenv("BEATSOUL_URL")
 url = site.rstrip('/') + '/' if site else RELEASE.as_uri()
@@ -26,6 +26,8 @@ with sync_playwright() as pw:
     p = browser.new_page(offline=not site,viewport={"width": 1366, "height": 820})
     p.goto(url + '#' + character)
     p.wait_for_selector("#play:enabled")
+    if character != 'chatgpt' and not p.locator(f'[data-character="{character}"]').count():
+        import_character(p, character)
     assert p.inner_text('#character-name') == pack['name']
     p.click("#mute")
     print("Chromium", browser.version, pack['name'], flush=True)

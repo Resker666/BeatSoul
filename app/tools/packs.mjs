@@ -19,5 +19,8 @@ for (const entry of readdirSync(root, { withFileTypes: true })) {
   }
   packs.push({ ...pack, id })
 }
-if (!packs.length) throw new Error('No character packs found')
 packs.sort((a, b) => a.id.localeCompare(b.id))
+
+// Keep the full catalogue for development and tests. Only the default travels with the player.
+export const builtin = packs.find((pack) => pack.id === 'chatgpt')
+if (!builtin) throw new Error('Missing default character: chatgpt')
