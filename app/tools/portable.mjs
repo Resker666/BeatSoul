@@ -1,10 +1,11 @@
-import { copyFile, mkdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises'
+import { execFileSync } from 'node:child_process'
+import { copyFile, mkdir, mkdtemp, readFile, rename, rm, stat, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { build } from 'vite'
-import { packs } from './packs.mjs'
+import { builtin, packs } from './packs.mjs'
 
 if (process.argv.length > 2) {
-  throw new Error('Run npm --prefix app run build without options to create release/BeatSoul.html')
+  throw new Error('Run npm --prefix app run build without options to create the player and packs')
 }
 
 const appDir = resolve(import.meta.dirname, '..')
@@ -12,12 +13,14 @@ const publicDir = resolve(appDir, 'public')
 const distDir = resolve(appDir, 'dist')
 const releaseDir = resolve(appDir, '..', 'release')
 
-const files = new Set(['music/tidal.mp3', 'music/orbit.mp3', ...packs.map((pack) => pack.background)])
-for (const { id, frames } of packs) {
-  for (const { file } of Object.values(frames)) files.add(`characters/${id}/${file}`)
-}
+const files = ['music/tidal.mp3', 'music/orbit.mp3', builtin.background]
+for (const { file } of Object.values(builtin.frames)) files.push(`characters/${builtin.id}/${file}`)
 
-const { output } = await build({ root: appDir, build: { copyPublicDir: false } })
+const { output } = await build({
+  root: appDir,
+  define: { __CHARACTERS__: JSON.stringify([builtin]) },
+  build: { copyPublicDir: false },
+})
 const page = output.find((item) => item.fileName === 'index.html')
 const scripts = output.filter((item) => item.type === 'chunk')
 const styles = output.filter((item) => item.fileName.endsWith('.css'))
@@ -66,15 +69,28 @@ async function* standalone() {
   yield pageHtml.slice(end)
 }
 
-// Keep the last working player in place if packing fails.
-const target = resolve(releaseDir, 'BeatSoul.html')
-const temporary = resolve(appDir, '.local', `BeatSoul.${process.pid}.tmp`)
-await mkdir(dirname(temporary), { recursive: true })
+// Prepare all files before publishing. Replace the player last.
+const local = resolve(appDir, '.local')
+await mkdir(local, { recursive: true })
 await mkdir(releaseDir, { recursive: true })
+const staging = await mkdtemp(resolve(local, 'release-'))
 try {
-  await writeFile(temporary, standalone())
-  await rename(temporary, target)
+  const outputs = []
+  for (const pack of packs) {
+    if (pack === builtin) continue
+    execFileSync(
+      process.platform === 'win32' ? 'python' : 'python3',
+      ['-B', resolve(import.meta.dirname, 'pack.py'), pack.id, '--stage', staging],
+      { stdio: 'inherit' },
+    )
+    outputs.push(pack.id + '.beatsoul')
+  }
+  await writeFile(resolve(staging, 'BeatSoul.html'), standalone())
+  for (const name of [...outputs, 'BeatSoul.html']) {
+    const target = resolve(releaseDir, name)
+    await rename(resolve(staging, name), target)
+    console.log(target, ((await stat(target)).size / 1024 / 1024).toFixed(2) + ' MiB')
+  }
 } finally {
-  await rm(temporary, { force: true })
+  await rm(staging, { recursive: true, force: true })
 }
-console.log(target, ((await stat(target)).size / 1024 / 1024).toFixed(2) + ' MiB')

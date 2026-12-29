@@ -1,7 +1,7 @@
 """Exercise HD playback, frame geometry and desktop/mobile controls offline and via Vite."""
 import os
 from playwright.sync_api import sync_playwright, expect
-from browser import APP, RELEASE
+from browser import APP, RELEASE, import_character
 
 site = os.getenv('BEATSOUL_URL', 'http://127.0.0.1:4173').rstrip('/') + '/'
 local = RELEASE.as_uri()
@@ -88,7 +88,11 @@ def check(page, offline):
     original = thumb.evaluate('c=>c.toDataURL()')
     previews = {original}
     for name, label in [('Gemini', '猫爪欢呼'), ('DeepSeek', '鲸跃欢呼')]:
-        page.click(f'[data-character={name.lower()}]')
+        builtin = page.locator(f'[data-character="{name.lower()}"]')
+        if not offline and builtin.count():
+            builtin.click()
+        else:
+            import_character(page, name.lower())
         expect(page.locator('#character-name')).to_have_text(name, timeout=30000)
         expect(page.locator('aside')).to_be_visible()
         expect(art).to_have_attribute('data-clip','idle')
@@ -154,6 +158,7 @@ def check(page, offline):
         page.set_viewport_size({'width':w,'height':h})
         page.wait_for_timeout(160)
         expect(art).to_have_attribute('data-pose','d11')
+        assert page.eval_on_selector('#character-list', 'list=>list.scrollWidth <= list.clientWidth + 1'), (w,h)
         assert page.evaluate("""()=>Array.from(document.querySelectorAll(
           '#performer,#play,#strip button,aside button,nav button,#characters button'
         )).every(e=>{

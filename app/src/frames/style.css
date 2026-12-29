@@ -185,6 +185,11 @@ aside button:not([data-select='auto']) span:last-child,
   font-size: 18px;
   line-height: 1;
 }
+@media (max-width: 1150px), (max-aspect-ratio: 1/1) {
+  #characters .pack-origin {
+    display: none;
+  }
+}
 @media (max-width: 940px) {
   #import-character span:last-child {
     display: none;

@@ -1,6 +1,6 @@
 """Smoke test the single-file release in a browser with network access disabled."""
 from playwright.sync_api import expect, sync_playwright
-from browser import APP, RELEASE, pulse
+from browser import APP, RELEASE, import_character, pulse
 
 
 def check_portraits(page):
@@ -31,6 +31,8 @@ def check_release(browser):
     page.goto(url)
     assert page.locator('#performer').count() == 1, 'Expected the frame player in release/BeatSoul.html'
     page.wait_for_selector('#play:enabled')
+    expect(page.locator('[data-character]')).to_have_count(1)
+    expect(page.locator('#character-name')).to_have_text('ChatGPT')
     expect(page.locator('#music')).to_have_attribute('aria-pressed', 'true')
     expect(page.locator('#performer')).to_have_attribute('data-pose', 'base')
     expect(page.locator('[data-select]')).to_have_count(17)
@@ -59,7 +61,7 @@ def check_release(browser):
     # Switching packs must preserve the playing track, detected beat and audio clock.
     for name in ('DeepSeek', 'Gemini'):
         before = page.eval_on_selector('audio', 'a=>a.currentTime')
-        page.click(f'[data-character="{name.lower()}"]')
+        import_character(page, name.lower())
         expect(page.locator('#character-name')).to_have_text(name, timeout=30000)
         expect(page.locator('[data-select]')).to_have_count(17)
         expect(page.locator('#title')).to_have_text('120 BPM.wav')
@@ -84,7 +86,7 @@ def check_release(browser):
     assert 87 <= int(page.inner_text('#tempo').split()[0]) <= 93
     assert not errors, errors
     assert [p.name for p in RELEASE.parent.glob('*.html')] == ['BeatSoul.html']
-    print(browser.version, 'single HTML, ChatGPT + DeepSeek + Gemini, fullscreen, both songs, import, BPM:', bpm)
+    print(browser.version, 'white-only HTML + two imported packs, fullscreen, both songs, import, BPM:', bpm)
     page.close()
 
 
