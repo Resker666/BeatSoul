@@ -1,6 +1,13 @@
 import './frames/style.css'
 import { characters, type Character } from './frames/characters'
 import { PackError, readCharacterPack } from './frames/character-pack'
+import {
+  folderLink,
+  pickFolder,
+  scanFolder,
+  type FolderEntry,
+  type FolderLink,
+} from './frames/character-folder'
 import { Player } from './audio/player'
 import { silence, type Features } from './audio/analysis'
 import { BeatTracker, isLocked, type Beat } from './beat/tracker'
@@ -30,18 +37,22 @@ async function start() {
   mountIcons()
   const art = byId<HTMLCanvasElement>('performer')
   const loading = byId('loading')
-  type Choice = { character: Character; images?: ReadonlyMap<string, Blob> }
-  const load = ({ character, images }: Choice) =>
-    loadHD(
+  type Choice = { character: Character; images?: ReadonlyMap<string, Blob>; file?: File }
+  async function load(choice: Choice) {
+    const { character, images } = choice.file ? await readCharacterPack(choice.file) : choice
+    if (character.id !== choice.character.id) throw new PackError('角色包已更换，请刷新目录')
+    return loadHD(
       character,
       (loaded, total) => {
         loading.textContent = `正在载入 ${character.name}　${loaded} / ${total}`
       },
       images,
     )
-  let atlas = await load({
+  }
+  let active: Choice = {
     character: characters.find((c) => c.id === location.hash.slice(1)) ?? characters[0],
-  })
+  }
+  let atlas = await load(active)
   let order = atlas.character.sequence
   let sky: Atmosphere
   const audio = document.querySelector('audio')!
@@ -78,25 +89,43 @@ async function start() {
   const picker = byId('character-list')
   const importButton = button('import-character')
   const packFile = input('pack-file')
+  const folderButton = button('folder')
+  const panel = byId<HTMLDialogElement>('folder-panel')
+  const folderState = byId('folder-state')
+  const chooseFolder = button('choose-folder')
+  const refreshFolder = button('refresh-folder')
+  const forgetFolder = button('forget-folder')
+  let link: FolderLink | undefined
+  let folderEntries = new Map<string, FolderEntry>()
   const switches = new Map<Character, HTMLButtonElement>()
   function addCharacter(choice: Choice) {
-    const { character, images } = choice
+    const { character, images, file } = choice
     const b = document.createElement('button')
     const label = b.appendChild(document.createElement('span'))
     label.textContent = character.name
-    if (images) {
+    if (images || file) {
       const origin = label.appendChild(document.createElement('span'))
-      origin.textContent = ' · 导入'
+      origin.textContent = file ? ' · 目录' : ' · 导入'
       if (!characters.some((c) => c.name === character.name)) origin.className = 'pack-origin'
     }
     b.title = label.textContent
-    b.dataset.character = images ? 'pack:' + character.id : character.id
+    b.dataset.character = images || file ? 'pack:' + character.id : character.id
     b.onclick = () => switchTo(choice)
     picker.append(b)
     switches.set(character, b)
   }
   for (const character of characters) addCharacter({ character })
-  importButton.disabled = false
+  function busy(value: boolean) {
+    for (const b of [
+      importButton,
+      folderButton,
+      chooseFolder,
+      refreshFolder,
+      forgetFolder,
+      ...switches.values(),
+    ])
+      b.disabled = value
+  }
   importButton.onclick = () => packFile.click()
   packFile.onchange = () => {
     const file = packFile.files?.[0]
@@ -104,7 +133,7 @@ async function start() {
     if (file) void switchTo(file)
   }
   function revealCharacter() {
-    switches.get(atlas.character)!.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    switches.get(active.character)!.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   }
   function mountCharacter() {
     const { name, title, colors, actions, sequence } = atlas.character
@@ -115,7 +144,7 @@ async function start() {
     byId('backdrop').style.backgroundImage = `url("${atlas.background.src}")`
     document.documentElement.style.setProperty('--ice', colors.highlight)
     sky = new Atmosphere(byId<HTMLCanvasElement>('air'), reduce, colors)
-    for (const [character, b] of switches) pressed(b, character === atlas.character)
+    for (const [character, b] of switches) pressed(b, character === active.character)
     revealCharacter()
 
     // Matching clip names can refer to different artwork in another pack.
@@ -140,11 +169,22 @@ async function start() {
     }
   }
 
+  function showCharacter(next: Choice, ready: typeof atlas) {
+    const previous = atlas
+    active = next
+    atlas = ready
+    mountCharacter()
+    previous.dispose()
+    lastSky = -1
+    show = makeShow()
+    choose('auto')
+    if (live) render(show.read(audio.currentTime, beat, features.energy, features.onset, selection))
+  }
+
   async function switchTo(target: Choice | File) {
     const importing = target instanceof File
-    if (importButton.disabled || (!importing && atlas.character === target.character)) return
-    importButton.disabled = true
-    for (const b of switches.values()) b.disabled = true
+    if (importButton.disabled || (!importing && active.character === target.character)) return
+    busy(true)
     loading.textContent = importing ? '正在检查角色包…' : '正在载入原画…'
     loading.hidden = false
     try {
@@ -154,29 +194,143 @@ async function start() {
         return
       }
       // Keep the current scene live during decoding. Music and beat stay on their own clock.
-      const previous = atlas
-      atlas = await load(next)
+      const ready = await load(next)
       if (importing) addCharacter(next)
-      mountCharacter()
-      previous.dispose()
-      lastSky = -1
-      show = makeShow()
-      choose('auto')
-      if (live) render(show.read(audio.currentTime, beat, features.energy, features.onset, selection))
+      showCharacter(next, ready)
+      if (link) await rememberFolder()
     } catch (error) {
       if (importing) {
         const detail = error instanceof PackError ? error.message : '请检查角色清单和图片'
         notice('导入失败，' + detail + '。')
       } else {
-        console.error(error)
-        notice('角色加载失败，请重新选择。')
+        notice(target.file ? '角色包不可用，请检查文件并刷新目录。' : '角色加载失败，请重新选择。')
       }
     } finally {
-      importButton.disabled = false
-      for (const b of switches.values()) b.disabled = false
+      busy(false)
       loading.hidden = true
     }
   }
+  // Only directory choices survive a restart. Single-file imports keep their session lifetime.
+  async function rememberFolder() {
+    if (!link) return
+    link.selected = active.file ? active.character.id : undefined
+    try {
+      await folderLink(link)
+    } catch {
+      folderState.textContent = link.handle.name + ' · 浏览器未保存目录，下次请重新选择。'
+    }
+  }
+
+  // Prepare the replacement before changing any existing choices or the playing scene.
+  async function replaceFolder(entries: Map<string, FolderEntry>, selected?: string) {
+    for (const id of entries.keys()) {
+      if (!folderEntries.has(id) && picker.querySelector('[data-character="pack:' + id + '"]'))
+        entries.delete(id)
+    }
+    let next: Choice | undefined = selected ? entries.get(selected) : undefined
+    let ready: typeof atlas | undefined
+    if (next) {
+      try {
+        if (!panel.open) {
+          loading.textContent = '正在恢复 ' + next.character.name + '…'
+          loading.hidden = false
+        }
+        ready = await load(next)
+      } catch {
+        // A damaged last selection must not prevent loading other directory entries.
+        entries.delete(next.character.id)
+        next = undefined
+      }
+    }
+    if (active.file && !next) {
+      next = { character: characters[0] }
+      ready = await load(next)
+    }
+    for (const { character } of folderEntries.values()) {
+      switches.get(character)!.remove()
+      switches.delete(character)
+    }
+    folderEntries = entries
+    for (const entry of entries.values()) addCharacter(entry)
+    if (next && ready) showCharacter(next, ready)
+    else revealCharacter()
+  }
+
+  function folderStatus(message: string) {
+    folderState.textContent = message
+    folderButton.toggleAttribute('data-linked', !!link)
+    forgetFolder.hidden = refreshFolder.hidden = !link
+    chooseFolder.textContent = link ? '更换目录' : '选择目录'
+    folderButton.title = link ? '角色目录 · ' + link.handle.name : '角色目录'
+  }
+
+  async function updateFolder(action: 'restore' | 'choose' | 'refresh' | 'forget') {
+    busy(true)
+    try {
+      if (action === 'forget') {
+        await replaceFolder(new Map())
+        link = undefined
+        try {
+          await folderLink(null)
+          folderStatus('已断开目录，原文件保持不变。')
+        } catch {
+          folderStatus('当前页面已断开，浏览器中的目录记录未能清除。')
+        }
+        return
+      }
+      if (action === 'restore') {
+        link = await folderLink()
+        if (!link) return
+      }
+      let candidate = link
+      if (action === 'choose') {
+        const picked = pickFolder()
+        if (!picked) {
+          folderStatus('当前浏览器不支持目录授权，可用「导入角色」选择单个包。')
+          return
+        }
+        candidate = { handle: await picked }
+      }
+      if (!candidate) return
+      const { handle } = candidate
+      // Never request a new permission without an explicit click.
+      const permission =
+        action === 'refresh' ? await handle.requestPermission() : await handle.queryPermission()
+      if (permission !== 'granted') {
+        refreshFolder.textContent = '重新授权'
+        folderStatus(handle.name + ' · 需要重新授权读取目录。')
+        if (!panel.open) notice('点击「角色目录」重新授权。')
+        return
+      }
+      folderState.textContent = '正在读取 ' + handle.name + '…'
+      const { entries, count } = await scanFolder(handle)
+      await replaceFolder(entries, candidate.selected)
+      link = candidate
+      refreshFolder.textContent = '刷新目录'
+      const ignored = count - entries.size
+      const summary = entries.size + ' 个角色' + (ignored ? '，跳过 ' + ignored + ' 个重复或无效包' : '')
+      folderStatus(handle.name + ' · ' + summary)
+      await rememberFolder()
+      if (action !== 'restore' || ignored) notice(folderState.textContent!)
+      if (entries.size && panel.open) panel.close()
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') return
+      if (action === 'restore' && !link) return
+      const message =
+        action === 'forget' ? '断开目录失败，请重试。' : '无法读取目录或角色包，请检查文件和权限。'
+      folderStatus(message)
+      if (!panel.open) notice(message)
+    } finally {
+      loading.hidden = true
+      busy(false)
+    }
+  }
+
+  folderButton.onclick = () => panel.showModal()
+  chooseFolder.onclick = () => updateFolder('choose')
+  refreshFolder.onclick = () => updateFolder('refresh')
+  forgetFolder.onclick = () => updateFolder('forget')
+
   const speeds = document.querySelectorAll<HTMLButtonElement>('[data-speed]')
   function displayStrip(clip: Clip) {
     const count = frameCount(clip)
@@ -382,6 +536,7 @@ async function start() {
       document.fullscreenElement ? '退出全屏' : '全屏',
     )
   document.onkeydown = (e) => {
+    if (panel.open) return
     if (e.target instanceof HTMLInputElement || e.shiftKey || e.ctrlKey || e.metaKey || e.altKey) return
     if (e.code === 'Space') {
       e.preventDefault()
@@ -448,6 +603,7 @@ async function start() {
   play.disabled = false
   loading.hidden = true
   timer = requestAnimationFrame(draw)
+  void updateFolder('restore')
   window.addEventListener('pagehide', (e) => {
     if (e.persisted) return
     resize.disconnect()

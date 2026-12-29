@@ -3,7 +3,7 @@
     "target": "ES2022",
     "moduleResolution": "Bundler",
     "module": "ESNext",
-    "lib": ["ES2022","DOM","DOM.Iterable"],
+    "lib": ["ES2022","DOM","DOM.Iterable","DOM.AsyncIterable"],
     "types": ["vite/client"],
     "strict": true,
     "allowJs": true,

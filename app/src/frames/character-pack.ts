@@ -104,11 +104,14 @@ function checkImage(bytes: Uint8Array, size?: [number, number]) {
   if (!found || i !== bytes.length) throw invalid
 }
 
+export function parseManifest(manifest: Uint8Array | undefined) {
+  if (!manifest) throw new PackError('角色包缺少清单')
+  return validatePack(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(manifest)))
+}
+
 export async function readCharacterPack(file: File) {
   const entries = await readStoredZip(file)
-  const manifest = entries.get('character.json')
-  if (!manifest) throw new PackError('角色包缺少清单')
-  const character = validatePack(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(manifest)))
+  const character = parseManifest(entries.get('character.json'))
   const images = new Map<string, Blob>()
   function add(path: string, size?: [number, number]) {
     const data = entries.get(path)

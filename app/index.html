@@ -17,9 +17,24 @@
         <button id="import-character" aria-label="导入角色" title="导入角色包 (.beatsoul)" disabled>
           <span aria-hidden="true">＋</span><span>导入角色</span>
         </button>
+        <button id="folder" aria-label="角色目录" title="角色目录" aria-haspopup="dialog" disabled>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M3 7V5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"
+            />
+          </svg>
+          <span>角色目录</span>
+        </button>
       </nav>
       <nav class="glass" aria-label="播放模式">
-        <button id="rehearse" aria-pressed="false">
+        <button id="rehearse" aria-label="逐帧排练" aria-pressed="false">
           <svg
             width="19"
             height="19"
@@ -32,9 +47,11 @@
             <rect x="2" y="4" width="20" height="16" rx="2" />
             <path d="M6 4v16M18 4v16M2 9h4M2 15h4M18 9h4M18 15h4" />
             <path d="M10 9l4 3-4 3z" stroke-width="1.1" fill="currentColor" /></svg
-          >逐帧排练
+          ><span class="mode-label"><span>逐帧</span>排练</span>
         </button>
-        <button id="music" aria-pressed="true"><span data-icon="music"></span>音乐跟拍</button>
+        <button id="music" aria-label="音乐跟拍" aria-pressed="true">
+          <span data-icon="music"></span><span class="mode-label"><span>音乐</span>跟拍</span>
+        </button>
       </nav>
       <button id="expand" class="glass" aria-label="全屏" data-icon="expand"></button>
     </header>
@@ -87,6 +104,19 @@
         <button id="add"><span data-icon="add"></span>导入音乐</button>
       </div>
     </footer>
+    <dialog id="folder-panel" class="glass" aria-labelledby="folder-title">
+      <form method="dialog"><button aria-label="关闭" title="关闭">×</button></form>
+      <h2 id="folder-title">角色目录</h2>
+      <p id="folder-state" role="status">尚未选择目录</p>
+      <p>
+        选择播放器旁的 characters 文件夹，或其他存放 .beatsoul 的目录。只读当前层，增删文件后点击刷新。
+      </p>
+      <div>
+        <button id="refresh-folder" hidden>刷新目录</button>
+        <button id="choose-folder">选择目录</button>
+        <button id="forget-folder" hidden>断开目录</button>
+      </div>
+    </dialog>
     <div id="notice" role="status" hidden></div>
     <audio preload="metadata"></audio>
     <input id="file" type="file" hidden accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg" multiple />

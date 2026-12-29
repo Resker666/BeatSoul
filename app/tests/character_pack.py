@@ -6,9 +6,9 @@ import re
 from zipfile import ZipFile, ZIP_DEFLATED
 
 from playwright.sync_api import expect, sync_playwright
-from browser import APP, RELEASE, pulse
+from browser import APP, PACKS, RELEASE, pulse
 
-PACK = RELEASE.with_name('gemini.beatsoul')
+PACK = PACKS / 'gemini.beatsoul'
 
 
 def check_files():
@@ -32,7 +32,7 @@ def check_files():
         root = public / 'characters' / role
         expected = json.loads((root / 'character.json').read_text(encoding='utf-8'))
         expected.update(id=role, formatVersion=1, version=expected.get('version', '1.0.0'))
-        with ZipFile(RELEASE.with_name(role + '.beatsoul')) as archive:
+        with ZipFile(PACKS / (role + '.beatsoul')) as archive:
             assert json.loads(archive.read('character.json')) == expected
             assert len(archive.namelist()) == len(expected['frames']) + 2
             stage = expected['background']
