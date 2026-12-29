@@ -1,12 +1,18 @@
 # BeatSoul
 
-用桌面浏览器打开 `release/BeatSoul.html`，等原画载入后按空格播放，也可以把自己的音乐拖入窗口。播放器可以单独使用。要增加角色，直接把对应的 `.beatsoul` 文件拖入播放器，无需解压。
+用桌面浏览器打开 `release/BeatSoul.html`，等原画载入后按空格播放，也可以把自己的音乐拖入窗口。播放器可以单独使用。要同时加载星猫和鲸歌，点顶部「角色目录」→「选择目录」，授权读取 `release/characters/` 即可。单个 `.beatsoul` 文件也能直接拖入，无需解压。
 
 | 正式文件 | 内容 | 体积 |
 | --- | --- | ---: |
-| `release/BeatSoul.html` | 播放器、ChatGPT 白龙、月夜舞台、两首试听曲 | 49.72 MiB |
-| `release/gemini.beatsoul` | Gemini 星猫、月夜舞台 | 28.53 MiB |
-| `release/deepseek.beatsoul` | DeepSeek 鲸歌、深海舞台 | 30.19 MiB |
+| `release/BeatSoul.html` | 播放器、ChatGPT 白龙、月夜舞台、两首试听曲 | 49.73 MiB |
+| `release/characters/gemini.beatsoul` | Gemini 星猫、月夜舞台 | 28.53 MiB |
+| `release/characters/deepseek.beatsoul` | DeepSeek 鲸歌、深海舞台 | 30.19 MiB |
+
+## 使用角色目录
+
+- 选择专门存放角色包的文件夹。播放器只读取第一层的 `.beatsoul` 文件。增加、替换或移除角色包后，点「角色目录」→「刷新目录」。如果当前角色已被移除，播放器会切回白龙，音乐继续播放。
+- 浏览器只保存目录引用和上次选中的目录角色 ID，不复制角色包。重开同一路径的播放器时，若读取权限仍有效，会重新扫描并恢复选择。若出现权限提示，点「角色目录」→「重新授权」。浏览器不支持目录授权或不允许保存时，仍可单独导入角色。
+- 「断开目录」会清除播放器保存的目录记录，保留原文件。要撤销浏览器的访问权限，请在浏览器设置中管理。
 
 ## 播放
 
@@ -24,7 +30,7 @@
 python -B app/tools/pack.py gemini
 ```
 
-生成 `app/.local/character-packs/gemini.beatsoul`，只更新这个试用包，保留原始 WebP 数据。正式构建会单独生成 `release/` 下的角色包。
+生成 `app/.local/character-packs/gemini.beatsoul`，只更新这个试用包，保留原始 WebP 数据。正式构建会单独生成 `release/characters/` 下的角色包。
 
 制作独立新角色时，把 `character.json`、`frames/` 和清单引用的 `stages/` 背景放在 `app/.local/my-dj/`，运行 `python -B app/tools/pack.py app/.local/my-dj`。目录名作为角色 ID。这个流程无需修改内置角色目录或重建播放器。清单字段、图片限制和动作要求见[角色包规范](docs/architecture.md#独立角色包-v1)。
 
@@ -39,7 +45,7 @@ python -B app/tools/pack.py gemini
 | `npm --prefix app run dev` | 开发模式保留三角色，默认白龙，地址加 `#gemini` 或 `#deepseek` 可直达 |
 | `npm --prefix app test` | 检查节拍、原画清单、动作时序和编排 |
 | `npm --prefix app run build` | 检查类型，编译网页，生成正式播放器和两个独立角色包 |
-| `npm --prefix app run preview` | 预览只内置白龙的网页，其他角色和离线版一样手动导入 |
+| `npm --prefix app run preview` | 预览只内置白龙的网页，可授权角色目录或单独导入角色 |
 
 [app/index.html](app/index.html) 是唯一开发入口。在 `app/` 目录中可直接运行 `npm run dev`、`npm test` 和 `npm run build`。`npm run portable` 与 `npm run build` 生成相同文件。
 
@@ -56,6 +62,7 @@ python -B app/tools/pack.py gemini
 | 角色、高清原画及唱台对齐 | [白龙](app/public/characters/chatgpt/character.json) · [鲸歌](app/public/characters/deepseek/character.json) · [星猫](app/public/characters/gemini/character.json) · [整帧绘制](app/src/frames/hd-art.ts) |
 | 各组动作与实测记录 | [白龙 16 组动作](docs/white-dragon-16.md) · [鲸歌 16 组动作](docs/architecture.md#原画与扩展) · [星猫 16 组动作](docs/gemini.md) |
 | 播放器和角色包如何生成 | [发布脚本](app/tools/portable.mjs) · [角色包导出](app/tools/pack.py) |
+| 如何读取外部角色 | [目录扫描和记录](app/src/frames/character-folder.ts) · [角色包校验](app/src/frames/character-pack.ts) |
 
 ## 发布验证
 
@@ -64,6 +71,7 @@ python -B app/tools/pack.py gemini
 | 命令 | 检查内容 |
 | --- | --- |
 | `python -B app/tests/character_pack.py` | 对照源文件核对媒体，检查单角色启动、导入、错误处理和刷新 |
+| `python -B app/tests/character_folder.py` | 断网检查目录选择、按需加载、刷新、恢复和断开 |
 | `python -B app/tests/offline.py` | 断网播放、导入两个角色包、内置歌曲、导入音乐、全屏与谢幕 |
 | `python -B app/tests/hd.py` | 遍历三位角色的全部播放位置，检查手机布局。设置 `BEATSOUL_URL` 为本机预览地址后还会检查网页 |
 | `python -B app/tests/hd_sync.py` | 检查白龙三档速度的跟拍，命令后追加 `deepseek` 或 `gemini` 可改测鲸歌或星猫 |

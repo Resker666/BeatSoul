@@ -13,8 +13,37 @@ function crc32(bytes: Uint8Array) {
   return ~crc >>> 0
 }
 
-export async function readStoredZip(file: Blob) {
+function checkSize(file: Blob) {
   if (file.size > 64 * 1024 ** 2) throw new PackError('角色包超过 64 MiB')
+}
+
+// pack.py writes character.json first. List a directory without reading all its pictures.
+// The complete ZIP and media are still checked when the user selects a character.
+export async function readPackManifest(file: Blob) {
+  checkSize(file)
+  const head = new DataView(await file.slice(0, 44).arrayBuffer())
+  if (head.byteLength < 44 || head.getUint32(0, true) !== 0x04034b50)
+    throw new PackError('角色包文件头无效')
+  const name = new TextDecoder().decode(new Uint8Array(head.buffer, 30))
+  if (head.getUint16(26, true) !== 14 || name !== 'character.json')
+    return (await readStoredZip(file)).get('character.json')
+  const start = 44 + head.getUint16(28, true)
+  const length = head.getUint32(18, true)
+  if (
+    head.getUint16(6, true) & ~0x800 ||
+    head.getUint16(8, true) ||
+    length !== head.getUint32(22, true) ||
+    length > 128 * 1024 ||
+    start + length > file.size - 22
+  )
+    throw new PackError('角色清单格式有误')
+  const data = new Uint8Array(await file.slice(start, start + length).arrayBuffer())
+  if (crc32(data) !== head.getUint32(14, true)) throw new PackError('角色清单已损坏')
+  return data
+}
+
+export async function readStoredZip(file: Blob) {
+  checkSize(file)
   const data = new DataView(await file.arrayBuffer())
   const u16 = (i: number) => data.getUint16(i, true)
   const u32 = (i: number) => data.getUint32(i, true)

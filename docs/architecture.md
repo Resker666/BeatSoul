@@ -1,12 +1,12 @@
 # BeatSoul 播放与发布流程
 
-应用从 [app/index.html](../app/index.html) 加载 [app/src/main.ts](../app/src/main.ts)。默认打开白龙的「音乐跟拍」。开发服务器保留所有项目角色，地址末尾加 `#deepseek` 或 `#gemini` 可直达鲸歌或星猫。构建后的网页和离线版只内置白龙，其他角色由用户选择文件导入。未导入的角色无法通过地址自动加载。
+应用从 [app/index.html](../app/index.html) 加载 [app/src/main.ts](../app/src/main.ts)。默认打开白龙的「音乐跟拍」。开发服务器保留所有项目角色，地址末尾加 `#deepseek` 或 `#gemini` 可直达鲸歌或星猫。构建后的网页和离线版只内置白龙，其他角色从用户授权的目录或手动选择的文件加载。
 
 ## 一次构建生成网页和离线版
 
 1. 在项目根目录运行 `npm --prefix app run build`，先执行 TypeScript 检查，再运行 [app/tools/portable.mjs](../app/tools/portable.mjs)。兼容命令 `npm --prefix app run portable` 调用同一流程。
 2. [packs.mjs](../app/tools/packs.mjs) 扫描 `app/public/characters/`，按目录名排序并校验各自的 `character.json`、舞台和原画路径。按 ID 选取 `chatgpt`，找不到就停止构建。[Vite 配置](../app/vite.config.ts) 为开发和单测注入完整清单，发布脚本在构建时只注入白龙清单。
-3. 打包脚本只将图标、两首内置曲目和白龙的舞台、原画从 `app/public/` 原样复制到 `app/dist/`。其余角色各自通过 [pack.py](../app/tools/pack.py) 生成 `release/<id>.beatsoul`，自带舞台和原画。每个包都能单独分发。整个构建不重新编码图片。
+3. 打包脚本只将图标、两首内置曲目和白龙的舞台、原画从 `app/public/` 原样复制到 `app/dist/`。其余角色各自通过 [pack.py](../app/tools/pack.py) 生成 `release/characters/<id>.beatsoul`，自带舞台和原画。每个包都能单独分发。整个构建不重新编码图片。
 4. 打包脚本内联代码、样式和图标。白龙的每张原画、舞台背景和内置曲目分别写入独立的数据块，避免把全部资源拼成一个超长字符串。导入歌曲、参考图、测试输出和历史归档均不参与打包。
 5. 播放器和所有角色包先在 `app/.local/` 的临时目录中生成，全部生成后逐个替换正式文件，最后替换播放器。[assets.ts](../app/src/assets.ts) 在离线模式下按需将内置资源转换为本地 Blob URL，移除已解码的数据块并缓存 URL。网页模式直接读取相对路径。
 
@@ -47,7 +47,7 @@
 
 ## 独立角色包 v1
 
-内置角色继续由 Vite 注入。外部角色在用户选择文件时才注册，导入过程离线完成。刷新后只保留内置角色。
+内置角色由 Vite 注入。单包导入仅在当前页面有效。目录中的外部角色可在下次打开时恢复，两种方式都支持离线使用。
 
 | 项目 | 约定 |
 | --- | --- |
@@ -59,3 +59,11 @@
 [读取器](../app/src/frames/stored-zip.ts) 校验目录、文件头、路径和 CRC32，拒绝重复路径、压缩、加密及额外文件。[角色包校验](../app/src/frames/character-pack.ts) 在浏览器解码前核对图片尺寸和动作引用。外部原画和背景只从当前文件的切片中读取，不回退到同名内置资源。切换成功后释放上一角色的临时 URL，失败时释放候选资源并保留原场景。切回已导入的角色时重新创建 URL。
 
 运行构建后直接执行 `python -B app/tests/character_pack.py`。测试对照源文件核对网页、离线播放器和两个正式角色包，再检查断网导入、音乐连续播放、逐帧排练、重复和损坏的包、单动作包拖放、切换与刷新。
+
+## 本地角色目录
+
+[目录读取](../app/src/frames/character-folder.ts) 通过 `showDirectoryPicker` 请求只读访问。IndexedDB 按播放器的 `location.pathname` 保存目录句柄和上次选中的目录角色 ID。启动时用 `queryPermission` 检查权限，只有用户主动点击才调用 `requestPermission`。浏览器存储不可用时，当前页面仍能读取已授权目录。断开目录会移除目录角色与本地记录，不改动磁盘文件。
+
+选择目录、启动恢复和手动刷新时，按文件名排序扫描第一层的 `.beatsoul` 文件。相同外部 ID 优先保留已单独导入的角色，其次取目录中第一个清单有效的包。官方包把清单放在第一项，扫描时只读文件头和清单并检查 CRC。清单位置不同的 v1 包沿用完整 ZIP 读取。选中角色时再执行完整校验与解码。刷新时若当前目录角色已移除或损坏，切回白龙，保留音乐进度。
+
+运行 `python -B app/tests/character_folder.py` 可验证离线目录流程。无头测试通过 Chromium 拖放接口提供真实目录句柄，系统原生选择框需手动验证。

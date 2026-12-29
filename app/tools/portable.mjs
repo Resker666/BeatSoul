@@ -12,6 +12,7 @@ const appDir = resolve(import.meta.dirname, '..')
 const publicDir = resolve(appDir, 'public')
 const distDir = resolve(appDir, 'dist')
 const releaseDir = resolve(appDir, '..', 'release')
+const characterDir = resolve(releaseDir, 'characters')
 
 const files = ['music/tidal.mp3', 'music/orbit.mp3', builtin.background]
 for (const { file } of Object.values(builtin.frames)) files.push(`characters/${builtin.id}/${file}`)
@@ -72,7 +73,7 @@ async function* standalone() {
 // Prepare all files before publishing. Replace the player last.
 const local = resolve(appDir, '.local')
 await mkdir(local, { recursive: true })
-await mkdir(releaseDir, { recursive: true })
+await mkdir(characterDir, { recursive: true })
 const staging = await mkdtemp(resolve(local, 'release-'))
 try {
   const outputs = []
@@ -87,7 +88,7 @@ try {
   }
   await writeFile(resolve(staging, 'BeatSoul.html'), standalone())
   for (const name of [...outputs, 'BeatSoul.html']) {
-    const target = resolve(releaseDir, name)
+    const target = resolve(name.endsWith('.beatsoul') ? characterDir : releaseDir, name)
     await rename(resolve(staging, name), target)
     console.log(target, ((await stat(target)).size / 1024 / 1024).toFixed(2) + ' MiB')
   }
